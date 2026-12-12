@@ -16,7 +16,7 @@ export function Contact({ locale }: { locale: Locale }) {
             <p className="mt-3 text-muted">{ui.contactBody[locale]}</p>
             <p className="mt-4 flex items-center gap-2 font-mono text-[0.95rem]">
               <EnvelopeSimple size={20} className="text-accent" aria-hidden="true" />
-              <a href={`mailto:${person.email}`} className="hover:text-accent">{person.email}</a>
+              <a href={`mailto:${person.email}`} className="inline-flex min-h-11 items-center hover:text-accent">{person.email}</a>
             </p>
           </div>
           <div className="flex flex-wrap gap-3 md:col-span-7 md:justify-end">

@@ -15,7 +15,7 @@ function Row({ dup = false }: { dup?: boolean }) {
 
 export function ToolsMarquee({ locale }: { locale: Locale }) {
   return (
-    <section aria-label={ui.toolsLabel[locale]} className="border-y border-rule bg-surface py-5">
+    <section aria-label={ui.toolsLabel[locale]} className="border-y border-rule bg-surface py-4">
       <div className="marquee">
         <div className="marquee-track">
           <Row />

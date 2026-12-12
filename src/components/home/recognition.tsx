@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 export function Recognition({ locale }: { locale: Locale }) {
   return (
-    <section aria-label={ui.recognitionLabel[locale]} className={cn(containerClass, 'pt-16')}>
+    <section aria-label={ui.recognitionLabel[locale]} className={cn(containerClass, 'pt-12')}>
       <ul data-reveal className="grid gap-8 md:grid-cols-3">
         {recognition.map((r) => (
           <li key={r.event} className="flex gap-4">

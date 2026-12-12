@@ -1,9 +1,9 @@
-import { CalendarBlank, GraduationCap, Laptop } from '@phosphor-icons/react/dist/ssr';
+import { GraduationCap, Translate } from '@phosphor-icons/react/dist/ssr';
 import { Section } from '@/components/layout/section';
 import { about, ui } from '@/content/site';
 import type { Locale } from '@/lib/i18n';
 
-const icons = { school: GraduationCap, calendar: CalendarBlank, laptop: Laptop } as const;
+const icons = { school: GraduationCap, translate: Translate } as const;
 
 export function About({ locale }: { locale: Locale }) {
   return (

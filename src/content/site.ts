@@ -10,16 +10,12 @@ export const person = {
 
 export const hero = {
   headline: {
-    en: 'I turn long documents into answers you can check.',
-    th: 'ผมเปลี่ยนเอกสารยาว ๆ ให้เป็นคำตอบที่ตรวจสอบได้',
+    en: 'I build AI, then check whether it works.',
+    th: 'ผมสร้างระบบ AI แล้วลงมือวัดว่ามันใช้ได้จริงไหม',
   } as L,
   sub: {
-    en: 'Third-year AI student at KMITL. RAG and LLM serving, computer vision, and tabular ML on Kaggle.',
-    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG และ LLM serving, computer vision และ tabular ML บน Kaggle',
-  } as L,
-  status: {
-    en: 'Open to a summer internship, May to July',
-    th: 'หาฝึกงานช่วง summer พฤษภาคมถึงกรกฎาคม',
+    en: 'Third-year AI student at KMITL. RAG, computer vision and LLM serving, with the results and the limits written next to each.',
+    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG, computer vision และ LLM serving ทุกงานมีผลลัพธ์และข้อจำกัดเขียนไว้คู่กัน',
   } as L,
   photoAlt: { en: 'Thanakrit Samoena in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
 };
@@ -44,9 +40,8 @@ export const about = {
   } as L,
   facts: [
     { icon: 'school', text: { en: 'Third year, B.Sc. Artificial Intelligence Technology, KMITL', th: 'ปี 3 วท.บ. เทคโนโลยีปัญญาประดิษฐ์ สจล.' } },
-    { icon: 'calendar', text: { en: 'Free May to July for an internship', th: 'ว่างฝึกงานช่วงพฤษภาคมถึงกรกฎาคม' } },
-    { icon: 'laptop', text: { en: 'Can work remotely. Hybrid or onsite depends on the dates', th: 'ทำงานทางไกลได้ ส่วน hybrid หรือ onsite ขึ้นกับช่วงเวลา' } },
-  ] as { icon: 'school' | 'calendar' | 'laptop'; text: L }[],
+    { icon: 'translate', text: { en: 'Thai (native), English (conversational)', th: 'ภาษาไทย (เจ้าของภาษา) ภาษาอังกฤษ (สื่อสารได้)' } },
+  ] as { icon: 'school' | 'translate'; text: L }[],
 };
 
 /** Tools on the résumé, grouped. Items without a logo render as text. Links to case studies are derived from projects.ts. */
