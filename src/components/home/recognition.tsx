@@ -1,6 +1,6 @@
 import { Trophy } from '@phosphor-icons/react/dist/ssr';
 import { containerClass } from '@/components/layout/section';
-import { recognition, ui } from '@/content/site';
+import { earlier, recognition, ui } from '@/content/site';
 import type { Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +18,13 @@ export function Recognition({ locale }: { locale: Locale }) {
               <p className="mt-0.5 text-[0.95rem]">{r.event}</p>
               {r.note ? <p className="mt-0.5 text-sm text-muted">{r.note[locale]}</p> : null}
             </div>
+          </li>
+        ))}
+      </ul>
+      <ul data-reveal className="mt-8 grid gap-2 border-t border-rule pt-6 text-sm text-muted">
+        {earlier.map((e) => (
+          <li key={e.text.en}>
+            <span className="font-mono">{e.year}</span> {e.text[locale]}
           </li>
         ))}
       </ul>

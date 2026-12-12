@@ -30,6 +30,13 @@ export const recognition: { rank: L; event: string; note?: L; year: string }[] =
   { rank: { en: 'Top 24 finalist', th: 'เข้ารอบ 24 ทีมสุดท้าย' }, event: 'NTT DATA Digital Innovation Challenge', note: { en: 'Merchant Lending Platform, with my team', th: 'Merchant Lending Platform กับทีมของผม' }, year: '2026' },
 ];
 
+/** Earlier achievements from the résumé, shown as one quiet line under the main recognition row. */
+export const earlier: { text: L; year: string }[] = [
+  { text: { en: 'Gold medal, STEM and Microcontroller Project, 46th ICT Academic Competition', th: 'เหรียญทอง โครงงาน STEM และ Microcontroller การแข่งขันวิชาการ ICT ครั้งที่ 46' }, year: '2023' },
+  { text: { en: 'Bronze medal, Computer Programming, Student Arts and Crafts Competition', th: 'เหรียญทองแดง Computer Programming งานศิลปหัตถกรรมนักเรียน' }, year: '2022' },
+  { text: { en: 'Participant, YES Talent Camp GenAI Hackathon, sponsored by Mitr Phol Group', th: 'ผู้เข้าร่วม YES Talent Camp GenAI Hackathon สนับสนุนโดยกลุ่มมิตรผล' }, year: '2025' },
+];
+
 export const about = {
   body: {
     en: 'This year I worked on three team projects. On the Thai clinical-guideline Q&A system I took retrieval. On the LLM-serving experiment I worked out what the A100 could hold. On the lending prototype I did the merchant analysis and the business plan, and built part of the app.',
