@@ -39,7 +39,7 @@ portfolio ส่วนตัวสำหรับ recruiter และ hiring man
 | `accent-soft` | `#F8E7DF` | พื้นอ่อนของแท่งกราฟ ไอคอน และ highlight ในไดอะแกรม |
 | `rule` | `#D5D8DF` | เส้นขอบการ์ดและเส้นแบ่ง |
 
-ไม่มี gradient glow หรือเงาสีดำ การยกของการ์ดตอน hover ใช้เส้นขอบเปลี่ยนเป็น `ink` กับการเลื่อน 2px
+เงาและ gradient ใช้แบบเบา (ปรับตามฟีดแบ็ก 2026-12-13 ที่ขอให้เว็บดูสวยขึ้น): เงาใช้สีของ ink ไม่ใช่ดำล้วน (`--shadow-card`), ตอน hover เงาเปลี่ยนเป็นโทน accent (`--shadow-card-hover`), พื้นหลัง hero มี radial gradient ของ accent-soft ที่มุมซ้ายบน, ขอบซ้ายของรูป hero จางหายเข้าพื้นกระดาษ, แผงไดอะแกรมไล่จาก paper ไป accent-soft โปร่ง ๆ ห้ามมี neon glow หรือ gradient บนตัวอักษร
 
 ### ตัวอักษร
 - IBM Plex Sans, IBM Plex Sans Thai, IBM Plex Mono (ตัวเลข)

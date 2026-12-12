@@ -16,7 +16,7 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
  */
 export function Hero({ locale }: { locale: Locale }) {
   return (
-    <section className="grid md:min-h-[27rem] md:grid-cols-[1.2fr_1fr]">
+    <section className="grid bg-[radial-gradient(48rem_26rem_at_8%_0%,var(--color-accent-soft),transparent_72%)] md:min-h-[27rem] md:grid-cols-[1.2fr_1fr]">
       <div className="flex flex-col justify-center px-5 pb-8 pt-8 md:py-10 md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-12">
         <h1 className="hero-in text-balance text-[clamp(2rem,3.9vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em]" style={delay(0)}>
           {hero.headline.lead[locale]} <span className="text-accent">{hero.headline.accent[locale]}</span>
@@ -55,7 +55,7 @@ export function Hero({ locale }: { locale: Locale }) {
           fill
           priority
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[50%_72%] md:object-[50%_38%]"
+          className="object-cover object-[50%_72%] md:object-[50%_38%] md:[mask-image:linear-gradient(to_right,transparent,#000_26%)]"
         />
       </div>
     </section>

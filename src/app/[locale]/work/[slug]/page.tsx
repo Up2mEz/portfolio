@@ -51,7 +51,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
 
-      <div data-reveal className="rounded-ui border border-rule bg-surface p-6 md:p-10" aria-hidden="true">
+      <div data-reveal className="rounded-ui border border-rule bg-gradient-to-br from-surface via-surface to-accent-soft/60 p-6 shadow-card md:p-10" aria-hidden="true">
         <ProjectDiagram id={p.diagram} locale={locale} />
       </div>
 
