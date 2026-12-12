@@ -8,6 +8,8 @@ export type Metric =
 export type DiagramId = 'retrieval' | 'lending' | 'tokens' | 'parking' | 'distill' | 'validation';
 export type ProjectIcon = 'search' | 'store' | 'gauge' | 'car' | 'chip' | 'chart';
 
+export type ProjectImage = { src: string; width: number; height: number; alt: L; caption: L };
+
 export type Decision = { title: L; body: L };
 
 export type Project = {
@@ -33,6 +35,8 @@ export type Project = {
   limits: L;
   /** Names must match lib/tools.ts to get a logo; others render as text. */
   tools: string[];
+  /** Real screenshots from the project. Shown on the case-study page only. */
+  images?: ProjectImage[];
   link?: { href: string; label: L };
   privateNote?: L;
 };

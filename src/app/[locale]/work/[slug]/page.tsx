@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
+import Image from 'next/image';
 import { TechLogo } from '@/components/brand/tech-logo';
 import { CaseList } from '@/components/case-study/case-list';
 import { CaseSection } from '@/components/case-study/case-section';
@@ -77,6 +78,19 @@ export default async function CaseStudy({ params }: Props) {
           <p className="max-w-[65ch]">{p.result[locale]}</p>
           {p.chart === 'recall' ? <div className="mt-8 max-w-[40rem]"><RecallChart locale={locale} /></div> : null}
         </CaseSection>
+
+        {p.images?.length ? (
+          <CaseSection title={ui.sections.figures[locale]}>
+            <div className="grid gap-6">
+              {p.images.map((img) => (
+                <figure key={img.src}>
+                  <Image src={img.src} alt={img.alt[locale]} width={img.width} height={img.height} sizes="(min-width: 1152px) 1056px, 92vw" className="w-full rounded-ui border border-rule" />
+                  <figcaption className="mt-2 text-sm text-muted">{img.caption[locale]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </CaseSection>
+        ) : null}
 
         <CaseSection title={ui.sections.limits[locale]}><p className="max-w-[65ch]">{p.limits[locale]}</p></CaseSection>
 

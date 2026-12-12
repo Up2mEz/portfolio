@@ -185,47 +185,79 @@ export const projects: Project[] = [
     title: 'Car Parking Guidance',
     year: '2024',
     icon: 'car',
-    kind: { en: 'Computer vision project', th: 'โปรเจกต์ computer vision' },
+    kind: { en: 'Team project, computer vision', th: 'โปรเจกต์ทีม computer vision' },
     role: {
-      en: 'Detects free and occupied parking spaces from CCTV, with a FastAPI backend and a Streamlit dashboard.',
-      th: 'ตรวจจับช่องจอดว่างและไม่ว่างจากภาพ CCTV พร้อม backend FastAPI และ dashboard Streamlit',
+      en: 'Finds free and occupied spaces in an outdoor lot from a camera above, with a FastAPI backend and a Streamlit dashboard.',
+      th: 'หาช่องจอดว่างและไม่ว่างในลานจอดกลางแจ้งจากกล้องมุมสูง พร้อม backend FastAPI และ dashboard Streamlit',
     },
     context: {
-      en: 'A camera sees the lot, and the system has to say which spaces are free. Raw detector output flips between frames, so a status shown to a driver would flicker.',
-      th: 'กล้องมองเห็นลานจอด และระบบต้องบอกว่าช่องไหนว่าง แต่ผลดิบจาก detector เปลี่ยนไปมาในแต่ละเฟรม สถานะที่แสดงให้คนขับเห็นจึงจะกะพริบ',
+      en: 'A course project by team VisionCraft. Drivers lose time circling for a space, and in-ground sensors are expensive. The team used a few ordinary cameras and a computer instead, and tested on an outdoor lot beside the faculty building.',
+      th: 'โปรเจกต์วิชาของทีม VisionCraft คนขับเสียเวลาวนหาที่จอด และเซนเซอร์ฝังพื้นมีต้นทุนสูง ทีมจึงใช้กล้องธรรมดาไม่กี่ตัวกับคอมพิวเตอร์แทน และทดสอบที่ลานจอดกลางแจ้งข้างตึกคณะ',
     },
-    metric: { kind: 'text', text: '3 filters' },
-    metricLabel: { en: 'Gamma correction, debounce and hysteresis against flicker', th: 'gamma correction, debounce และ hysteresis เพื่อลดการกะพริบ' },
+    metric: { kind: 'range', from: 91.7, to: 94.2, unit: '%', decimals: 1 },
+    metricLabel: { en: 'Recall on occupied spaces, before and after preprocessing (team’s manual test)', th: 'Recall ของช่องที่มีรถ ก่อนและหลังทำ preprocessing (การทดสอบด้วยมือของทีม)' },
     diagram: 'parking',
     mine: [
       { en: 'Occupancy detection with YOLOv8, OpenCV and PyTorch.', th: 'ตรวจจับการจอดด้วย YOLOv8, OpenCV และ PyTorch' },
       { en: 'FastAPI backend and a Streamlit dashboard for monitoring.', th: 'backend FastAPI และ dashboard Streamlit สำหรับติดตามสถานะ' },
       { en: 'Image and post-processing steps to keep each space’s status stable.', th: 'ขั้นตอนปรับภาพและประมวลผลหลังตรวจจับ เพื่อให้สถานะของแต่ละช่องนิ่ง' },
     ],
-    team: [],
+    team: [
+      { en: 'Built with two classmates. The team’s slides do not split the work by person.', th: 'ทำร่วมกับเพื่อนสองคน สไลด์ของทีมไม่ได้แบ่งงานรายบุคคล' },
+    ],
     decisions: [
       {
-        title: { en: 'Hold the status before changing it', th: 'ค้างสถานะไว้ก่อนเปลี่ยน' },
+        title: { en: 'Clean the image before detecting', th: 'ปรับภาพก่อนตรวจจับ' },
         body: {
-          en: 'A space only changes state after the detector agrees for several frames (debounce), and it needs a stronger signal to flip back than to flip once (hysteresis).',
-          th: 'ช่องจอดเปลี่ยนสถานะเมื่อ detector ให้ผลตรงกันหลายเฟรม (debounce) และต้องการสัญญาณที่แรงกว่าเดิมจึงจะเปลี่ยนกลับ (hysteresis)',
+          en: 'Each frame goes through white balance, contrast equalization (CLAHE), gamma 1.2, brightness smoothing and light sharpening. Dark and bright frames then look alike to the detector.',
+          th: 'ทุกเฟรมผ่านการปรับ white balance, ปรับ contrast (CLAHE), gamma 1.2, ทำความสว่างให้เรียบ และเพิ่มความคมเล็กน้อย เพื่อให้ detector เห็นเฟรมมืดกับสว่างใกล้เคียงกัน',
         },
       },
       {
-        title: { en: 'Fix the image before the model', th: 'ปรับภาพก่อนเข้าโมเดล' },
+        title: { en: 'Two rules decide “occupied”', th: 'สองกฎตัดสินว่า "มีรถ"' },
         body: {
-          en: 'Gamma correction evens out dark and bright frames so the detector sees more consistent input.',
-          th: 'gamma correction ปรับเฟรมมืดและสว่างให้สม่ำเสมอ detector จึงได้ภาพนำเข้าที่คงที่ขึ้น',
+          en: 'A space is occupied if a car’s center sits inside its polygon, or if the car covers more than about a quarter of it. A higher threshold cuts false alarms but misses more cars. A car that covers two spaces is flagged as badly parked.',
+          th: 'ช่องจอดนับว่ามีรถเมื่อจุดกึ่งกลางรถอยู่ในพื้นที่ช่อง หรือรถทับช่องเกินประมาณหนึ่งในสี่ ถ้าตั้ง threshold สูงจะแจ้งผิดน้อยลงแต่พลาดรถมากขึ้น รถที่คร่อมสองช่องจะถูกติดธงว่าจอดไม่เรียบร้อย',
+        },
+      },
+      {
+        title: { en: 'Hold, then require agreement', th: 'ค้างสถานะ แล้วรอให้ผลตรงกัน' },
+        body: {
+          en: 'If a car vanishes for a frame or two, the space stays occupied for 0.8 seconds. The status only changes after a 7-frame window agrees: 5 frames to occupied, 2 to free.',
+          th: 'ถ้ารถหายไปหนึ่งหรือสองเฟรม ช่องยังนับว่ามีรถต่ออีก 0.8 วินาที สถานะเปลี่ยนเมื่อหน้าต่าง 7 เฟรมให้ผลตรงกัน คือ 5 เฟรมเพื่อเปลี่ยนเป็นมีรถ และ 2 เฟรมเพื่อเปลี่ยนเป็นว่าง',
+        },
+      },
+      {
+        title: { en: 'Draw the spaces by hand', th: 'วาดช่องจอดด้วยมือ' },
+        body: {
+          en: 'A small tool lets you click the corners of each space on a video frame and saves them as JSON, so the same code works on a new camera view.',
+          th: 'เครื่องมือเล็ก ๆ ให้คลิกมุมของแต่ละช่องบนเฟรมวิดีโอแล้วบันทึกเป็น JSON โค้ดชุดเดียวกันจึงใช้กับมุมกล้องใหม่ได้',
         },
       },
     ],
     result: {
-      en: 'A working detector, API and dashboard pipeline. The code is public.',
-      th: 'ได้ pipeline ที่ทำงานได้ตั้งแต่ detector, API ไปจนถึง dashboard โค้ดเปิดสาธารณะ',
+      en: 'In the team’s manual test, preprocessing raised accuracy from 93.9% to 95.4% and recall from 91.7% to 94.2%. Missed cars fell from 1,235 to 866, and precision stayed at about 98%. The dashboard shows free and occupied spaces and how long each car has been parked.',
+      th: 'ในการทดสอบด้วยมือของทีม preprocessing ทำให้ accuracy เพิ่มจาก 93.9% เป็น 95.4% และ recall เพิ่มจาก 91.7% เป็น 94.2% จำนวนรถที่พลาดลดจาก 1,235 เหลือ 866 ส่วน precision คงที่ราว 98% dashboard แสดงช่องว่างและไม่ว่าง กับเวลาที่รถแต่ละคันจอดอยู่',
     },
+    images: [
+      {
+        src: '/projects/parking-detection.jpg',
+        width: 1026,
+        height: 575,
+        alt: { en: 'Overhead view of an outdoor parking lot with detected cars boxed in blue and spaces outlined in red or green', th: 'ภาพมุมสูงของลานจอดกลางแจ้ง รถที่ตรวจจับได้มีกรอบสีฟ้า ช่องจอดมีเส้นสีแดงหรือเขียว' },
+        caption: { en: 'Detection on the test lot. Red spaces are occupied, green are free.', th: 'ผลตรวจจับบนลานทดสอบ ช่องสีแดงมีรถ ช่องสีเขียวว่าง' },
+      },
+      {
+        src: '/projects/parking-dashboard.jpg',
+        width: 1140,
+        height: 555,
+        alt: { en: 'Streamlit dashboard listing 15 spaces, 8 occupied and 7 free, with a card for each space', th: 'dashboard Streamlit แสดง 15 ช่อง มีรถ 8 ช่อง ว่าง 7 ช่อง พร้อมการ์ดของแต่ละช่อง' },
+        caption: { en: 'The Streamlit dashboard, with a card and a parked-time counter per space.', th: 'dashboard Streamlit มีการ์ดและตัวนับเวลาจอดของแต่ละช่อง' },
+      },
+    ],
     limits: {
-      en: 'I have not measured accuracy or frame rate, so this page gives no such numbers. The repository README is still a template.',
-      th: 'ผมยังไม่ได้วัด accuracy หรือ frame rate หน้านี้จึงไม่มีตัวเลขเหล่านั้น README ของ repository ยังเป็นเทมเพลต',
+      en: 'The test was one outdoor lot, filmed from above. The slides do not say how the test labels were made. Polygon spaces are sensitive to camera angle, shadow and light, and the setup suits a prototype rather than a large lot with many cameras. The slides list pixel-wise masks and edge inference as next steps.',
+      th: 'ทดสอบที่ลานจอดกลางแจ้งหนึ่งแห่ง ถ่ายจากมุมสูง สไลด์ไม่ได้ระบุว่าสร้างป้ายกำกับสำหรับทดสอบอย่างไร ช่องแบบ polygon ไวต่อมุมกล้อง เงา และแสง และระบบนี้เหมาะกับต้นแบบ ไม่ใช่ลานจอดใหญ่ที่มีกล้องจำนวนมาก สไลด์ระบุ pixel-wise mask และ edge inference เป็นขั้นต่อไป',
     },
     tools: ['YOLO', 'OpenCV', 'PyTorch', 'FastAPI', 'Streamlit'],
     link: { href: 'https://github.com/Up2mEz/ComVision', label: { en: 'Code on GitHub', th: 'โค้ดบน GitHub' } },

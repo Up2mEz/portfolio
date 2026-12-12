@@ -90,6 +90,7 @@ export const ui = {
     decisions: { en: 'Decisions', th: 'การตัดสินใจ' },
     result: { en: 'Result', th: 'ผลลัพธ์' },
     limits: { en: 'Limits', th: 'ข้อจำกัด' },
+    figures: { en: 'From the project', th: 'ภาพจากโปรเจกต์' },
     tools: { en: 'Tools', th: 'เครื่องมือ' },
   },
   meta: {
