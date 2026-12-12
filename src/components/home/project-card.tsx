@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Gauge, MagnifyingGlass, Storefront } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, Car, ChartLineUp, Cpu, Gauge, MagnifyingGlass, Storefront } from '@phosphor-icons/react/dist/ssr';
 import { TechLogo } from '@/components/brand/tech-logo';
 import { ProjectDiagram } from '@/components/diagrams/project-diagram';
 import { MetricValue } from '@/components/home/metric-value';
@@ -10,7 +10,7 @@ import type { Project, ProjectIcon } from '@/content/types';
 import type { Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
-const icons: Record<ProjectIcon, typeof Gauge> = { search: MagnifyingGlass, store: Storefront, gauge: Gauge };
+const icons: Record<ProjectIcon, typeof Gauge> = { search: MagnifyingGlass, store: Storefront, gauge: Gauge, car: Car, chip: Cpu, chart: ChartLineUp };
 
 type Props = { project: Project; locale: Locale; wide?: boolean; index: number };
 

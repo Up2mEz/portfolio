@@ -178,6 +178,153 @@ export const projects: Project[] = [
     tools: ['vLLM', 'INT8 W8A8', 'Speculative decoding', 'NVIDIA A100'],
     link: { href: 'https://github.com/Up2mEz/Mango-Optimization', label: { en: 'Team repository on GitHub', th: 'Repository ของทีมบน GitHub' } },
   },
+  {
+    slug: 'parking-guidance',
+    visible: true,
+    evidence: 'E009',
+    title: 'Car Parking Guidance',
+    year: '2024',
+    icon: 'car',
+    kind: { en: 'Computer vision project', th: 'โปรเจกต์ computer vision' },
+    role: {
+      en: 'Detects free and occupied parking spaces from CCTV, with a FastAPI backend and a Streamlit dashboard.',
+      th: 'ตรวจจับช่องจอดว่างและไม่ว่างจากภาพ CCTV พร้อม backend FastAPI และ dashboard Streamlit',
+    },
+    context: {
+      en: 'A camera sees the lot, and the system has to say which spaces are free. Raw detector output flips between frames, so a status shown to a driver would flicker.',
+      th: 'กล้องมองเห็นลานจอด และระบบต้องบอกว่าช่องไหนว่าง แต่ผลดิบจาก detector เปลี่ยนไปมาในแต่ละเฟรม สถานะที่แสดงให้คนขับเห็นจึงจะกะพริบ',
+    },
+    metric: { kind: 'text', text: '3 filters' },
+    metricLabel: { en: 'Gamma correction, debounce and hysteresis against flicker', th: 'gamma correction, debounce และ hysteresis เพื่อลดการกะพริบ' },
+    diagram: 'parking',
+    mine: [
+      { en: 'Occupancy detection with YOLOv8, OpenCV and PyTorch.', th: 'ตรวจจับการจอดด้วย YOLOv8, OpenCV และ PyTorch' },
+      { en: 'FastAPI backend and a Streamlit dashboard for monitoring.', th: 'backend FastAPI และ dashboard Streamlit สำหรับติดตามสถานะ' },
+      { en: 'Image and post-processing steps to keep each space’s status stable.', th: 'ขั้นตอนปรับภาพและประมวลผลหลังตรวจจับ เพื่อให้สถานะของแต่ละช่องนิ่ง' },
+    ],
+    team: [],
+    decisions: [
+      {
+        title: { en: 'Hold the status before changing it', th: 'ค้างสถานะไว้ก่อนเปลี่ยน' },
+        body: {
+          en: 'A space only changes state after the detector agrees for several frames (debounce), and it needs a stronger signal to flip back than to flip once (hysteresis).',
+          th: 'ช่องจอดเปลี่ยนสถานะเมื่อ detector ให้ผลตรงกันหลายเฟรม (debounce) และต้องการสัญญาณที่แรงกว่าเดิมจึงจะเปลี่ยนกลับ (hysteresis)',
+        },
+      },
+      {
+        title: { en: 'Fix the image before the model', th: 'ปรับภาพก่อนเข้าโมเดล' },
+        body: {
+          en: 'Gamma correction evens out dark and bright frames so the detector sees more consistent input.',
+          th: 'gamma correction ปรับเฟรมมืดและสว่างให้สม่ำเสมอ detector จึงได้ภาพนำเข้าที่คงที่ขึ้น',
+        },
+      },
+    ],
+    result: {
+      en: 'A working detector, API and dashboard pipeline. The code is public.',
+      th: 'ได้ pipeline ที่ทำงานได้ตั้งแต่ detector, API ไปจนถึง dashboard โค้ดเปิดสาธารณะ',
+    },
+    limits: {
+      en: 'I have not measured accuracy or frame rate, so this page gives no such numbers. The repository README is still a template.',
+      th: 'ผมยังไม่ได้วัด accuracy หรือ frame rate หน้านี้จึงไม่มีตัวเลขเหล่านั้น README ของ repository ยังเป็นเทมเพลต',
+    },
+    tools: ['YOLO', 'OpenCV', 'PyTorch', 'FastAPI', 'Streamlit'],
+    link: { href: 'https://github.com/Up2mEz/ComVision', label: { en: 'Code on GitHub', th: 'โค้ดบน GitHub' } },
+  },
+  {
+    slug: 'edge-ai-vehicles',
+    visible: true,
+    evidence: 'E007',
+    title: 'Edge-AI Vehicle Detection',
+    year: '2026',
+    icon: 'chip',
+    kind: { en: 'Hackathon, computer vision', th: 'แฮกกาธอน computer vision' },
+    role: {
+      en: 'Shrank a vehicle detector to run in real time on a Jetson Nano. 3rd place at the Super AI SS6 edge-AI hackathon.',
+      th: 'ย่อ detector รถยนต์ให้ทำงานแบบ real time บน Jetson Nano ได้อันดับ 3 ในแฮกกาธอน edge-AI ของ Super AI SS6',
+    },
+    context: {
+      en: 'Detect and classify vehicles for intelligent transport on an NVIDIA Jetson Nano, where memory and compute are tight.',
+      th: 'ตรวจจับและจำแนกรถยนต์สำหรับระบบขนส่งอัจฉริยะบน NVIDIA Jetson Nano ที่หน่วยความจำและกำลังประมวลผลจำกัด',
+    },
+    metric: { kind: 'text', text: '3rd place' },
+    metricLabel: { en: 'Edge-AI for Intelligent Transport Systems Hackathon, 2026', th: 'Edge-AI for Intelligent Transport Systems Hackathon ปี 2026' },
+    diagram: 'distill',
+    mine: [
+      { en: 'Optimized lightweight models (YOLO26n, MobileNet-v3-small) for real-time detection on the Jetson Nano.', th: 'ปรับโมเดลขนาดเล็ก (YOLO26n, MobileNet-v3-small) ให้ตรวจจับแบบ real time บน Jetson Nano' },
+      { en: 'Tried ConvNeXt image embeddings for vehicle classification and retrieval.', th: 'ทดลอง ConvNeXt image embeddings สำหรับจำแนกและค้นหารถยนต์' },
+      { en: 'Applied knowledge distillation from YOLO26x to YOLO26n.', th: 'ทำ knowledge distillation จาก YOLO26x ไปยัง YOLO26n' },
+    ],
+    team: [],
+    decisions: [
+      {
+        title: { en: 'Teach a small model with a large one', th: 'ให้โมเดลใหญ่สอนโมเดลเล็ก' },
+        body: {
+          en: 'The small YOLO26n learns from the larger YOLO26x’s outputs, which aims to raise its accuracy without slowing inference.',
+          th: 'YOLO26n ที่เล็กเรียนจากผลลัพธ์ของ YOLO26x ที่ใหญ่กว่า เพื่อเพิ่มความแม่นยำโดยไม่ทำให้ inference ช้าลง',
+        },
+      },
+    ],
+    result: {
+      en: 'The project placed 3rd at the hackathon.',
+      th: 'โปรเจกต์ได้อันดับ 3 ในแฮกกาธอน',
+    },
+    limits: {
+      en: 'There is no public repository for this project yet, and I have not published accuracy or latency numbers, so none appear here.',
+      th: 'โปรเจกต์นี้ยังไม่มี repository สาธารณะ และผมยังไม่ได้เผยแพร่ตัวเลข accuracy หรือ latency จึงไม่แสดงตัวเลขใด',
+    },
+    tools: ['YOLO', 'PyTorch', 'MobileNet', 'ConvNeXt', 'NVIDIA Jetson Nano'],
+  },
+  {
+    slug: 'kaggle-tabular',
+    visible: true,
+    evidence: 'E017',
+    title: 'Kaggle: tabular ML',
+    year: '2026',
+    icon: 'chart',
+    kind: { en: 'Individual competitions', th: 'การแข่งขันรายบุคคล' },
+    role: {
+      en: 'Heart disease risk, ad click rate and sleep-stage classification. I set the validation and chose the models, and AI wrote much of the code.',
+      th: 'ทำนายความเสี่ยงโรคหัวใจ อัตราคลิกโฆษณา และจำแนกระยะการนอน ผมกำหนดวิธี validate กับเลือกโมเดล โดยใช้ AI ช่วยเขียนโค้ดส่วนใหญ่',
+    },
+    context: {
+      en: 'Super AI Engineer Season 6 (Level 2) ran individual Kaggle competitions of about five hours each. Three were tabular or sensor data: a survey with 8% positives, an ad-click log, and wearable signals.',
+      th: 'Super AI Engineer Season 6 (Level 2) จัดแข่ง Kaggle รายบุคคลครั้งละประมาณห้าชั่วโมง สามงานเป็นข้อมูลตารางหรือเซนเซอร์ ได้แก่ แบบสำรวจที่มี positive 8% log การคลิกโฆษณา และสัญญาณจากอุปกรณ์สวมใส่',
+    },
+    metric: { kind: 'text', text: 'F2 0.54' },
+    metricLabel: { en: 'Heart disease, private leaderboard (8% positive class)', th: 'โรคหัวใจ private leaderboard (positive class 8%)' },
+    diagram: 'validation',
+    mine: [
+      { en: 'Heart disease: chose F2 as the target metric, searched the decision threshold, and compared 17 features against the top 10.', th: 'โรคหัวใจ: ใช้ F2 เป็น metric ค้น decision threshold และเปรียบเทียบ 17 feature กับ top-10' },
+      { en: 'Ad click rate: split by time rather than at random, and engineered environment features.', th: 'อัตราคลิกโฆษณา: แบ่ง train/validation ตามเวลาแทนการสุ่ม และสร้าง feature ของสภาพแวดล้อม' },
+      { en: 'Sleep stage: engineered signal features (frequency bands, heart-rate variability) plus context from neighboring segments.', th: 'ระยะการนอน: สร้าง feature จากสัญญาณ (ย่านความถี่, heart-rate variability) และบริบทจาก segment ข้างเคียง' },
+    ],
+    team: [],
+    decisions: [
+      {
+        title: { en: 'Threshold matters under 8% positives', th: 'threshold สำคัญเมื่อ positive มีแค่ 8%' },
+        body: {
+          en: 'Some boosted models predicted no positives at the default threshold and scored F2 near zero. Searching the threshold on a stratified validation split fixed that.',
+          th: 'โมเดล boosting บางตัวไม่ทำนาย positive เลยที่ threshold เริ่มต้น จึงได้ F2 ใกล้ศูนย์ การค้น threshold บน validation แบบ stratified แก้ปัญหานี้',
+        },
+      },
+      {
+        title: { en: 'Validate in the order the data arrives', th: 'validate ตามลำดับที่ข้อมูลเข้ามา' },
+        body: {
+          en: 'For ad clicks, sorting by timestamp and holding out the latest 20% keeps the future out of training.',
+          th: 'สำหรับโจทย์คลิกโฆษณา เรียงตาม timestamp แล้วกันข้อมูล 20% ล่าสุดไว้ validate เพื่อไม่ให้ข้อมูลอนาคตเข้าไปตอน train',
+        },
+      },
+    ],
+    result: {
+      en: 'Heart disease scored F2 0.5393 on validation and 0.5445 on the private leaderboard, so the gap was small. The ad-click model reached a normalized cross-entropy of 0.900, where below 1 beats guessing the average click rate. Sleep stage scored weighted F1 0.481.',
+      th: 'โรคหัวใจได้ F2 0.5393 บน validation และ 0.5445 บน private leaderboard ห่างกันน้อย โมเดลคลิกโฆษณาได้ normalized cross-entropy 0.900 โดยค่าต่ำกว่า 1 ดีกว่าการเดาด้วยอัตราคลิกเฉลี่ย ส่วนระยะการนอนได้ weighted F1 0.481',
+    },
+    limits: {
+      en: 'AI wrote much of the code, so what I can vouch for is the setup and the decisions. The sleep-stage validation shuffled segments instead of grouping by person, so its scores may be optimistic. Scores come from Kaggle, and I did not rerun the notebooks.',
+      th: 'AI เขียนโค้ดส่วนใหญ่ สิ่งที่ผมรับรองได้คือการตั้งโจทย์และการตัดสินใจ validation ของระยะการนอนสลับ segment แบบสุ่มโดยไม่จัดกลุ่มตามคน คะแนนจึงอาจสูงกว่าจริง คะแนนมาจาก Kaggle และผมไม่ได้รัน notebook ซ้ำ',
+    },
+    tools: ['Python', 'AutoGluon', 'CatBoost', 'scikit-learn', 'LightGBM'],
+  },
 ];
 
 export const visibleProjects = projects.filter((p) => p.visible);

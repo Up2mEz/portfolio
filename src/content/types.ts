@@ -5,8 +5,8 @@ export type Metric =
   | { kind: 'multiplier'; value: number; decimals: number }
   | { kind: 'text'; text: string };
 
-export type DiagramId = 'retrieval' | 'lending' | 'tokens';
-export type ProjectIcon = 'search' | 'store' | 'gauge';
+export type DiagramId = 'retrieval' | 'lending' | 'tokens' | 'parking' | 'distill' | 'validation';
+export type ProjectIcon = 'search' | 'store' | 'gauge' | 'car' | 'chip' | 'chart';
 
 export type Decision = { title: L; body: L };
 

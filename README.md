@@ -1,5 +1,5 @@
 # Portfolio
-Personal portfolio of Thanakrit Samoenar. English and Thai, static, built with Next.js.
+Personal portfolio of Thanakrit Samoena. English and Thai, static, built with Next.js.
 Design decisions are in [DESIGN.md](DESIGN.md).
 
 ## Stack

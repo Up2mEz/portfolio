@@ -1,7 +1,7 @@
 import type { L } from '@/lib/i18n';
 
 export const person = {
-  name: 'Thanakrit Samoenar',
+  name: 'Thanakrit Samoena',
   nameTh: 'ธนกฤต เสมอหน้า',
   email: 'thanakritsamoena@gmail.com',
   github: 'https://github.com/Up2mEz',
@@ -14,14 +14,14 @@ export const hero = {
     th: 'ผมเปลี่ยนเอกสารยาว ๆ ให้เป็นคำตอบที่ตรวจสอบได้',
   } as L,
   sub: {
-    en: 'Third-year AI student at KMITL. RAG, LLM serving, and the business plan for a lending prototype.',
-    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG, LLM serving และแผนธุรกิจของต้นแบบระบบสินเชื่อ',
+    en: 'Third-year AI student at KMITL. RAG and LLM serving, computer vision, and tabular ML on Kaggle.',
+    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG และ LLM serving, computer vision และ tabular ML บน Kaggle',
   } as L,
   status: {
     en: 'Open to a summer internship, May to July',
     th: 'หาฝึกงานช่วง summer พฤษภาคมถึงกรกฎาคม',
   } as L,
-  photoAlt: { en: 'Thanakrit Samoenar in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
+  photoAlt: { en: 'Thanakrit Samoena in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
 };
 
 export const recognition: { rank: L; event: string; note?: L; year: string }[] = [
@@ -65,7 +65,7 @@ export const ui = {
   toolsLabel: { en: 'Tools I use', th: 'เครื่องมือที่ใช้' } as L,
   recognitionLabel: { en: 'Recognition', th: 'รางวัล' } as L,
   workTitle: { en: 'Projects', th: 'โปรเจกต์' } as L,
-  workIntro: { en: 'Three team projects from 2026, with my part marked on each.', th: 'โปรเจกต์ทีมสามงานจากปี 2026 ทุกงานระบุว่าส่วนไหนเป็นของผม' } as L,
+  workIntro: { en: 'Team and solo projects, with my part marked on each.', th: 'โปรเจกต์ทีมและโปรเจกต์เดี่ยว ทุกงานระบุว่าส่วนไหนเป็นของผม' } as L,
   readMore: { en: 'Read the case study', th: 'อ่าน case study' } as L,
   aboutTitle: { en: 'About', th: 'เกี่ยวกับผม' } as L,
   toolsTitle: { en: 'Tools', th: 'เครื่องมือ' } as L,
@@ -86,7 +86,7 @@ export const ui = {
     tools: { en: 'Tools', th: 'เครื่องมือ' },
   },
   meta: {
-    title: { en: 'Thanakrit Samoenar | AI engineering portfolio', th: 'ธนกฤต เสมอหน้า | portfolio ด้าน AI engineering' } as L,
+    title: { en: 'Thanakrit Samoena | AI engineering portfolio', th: 'ธนกฤต เสมอหน้า | portfolio ด้าน AI engineering' } as L,
     description: { en: 'Case studies in RAG, LLM serving and business analysis, each with my role, the result and its limits.', th: 'case study ด้าน RAG, LLM serving และ business analysis พร้อมบทบาทของผม ผลลัพธ์ และข้อจำกัด' } as L,
   },
 };
@@ -119,5 +119,23 @@ export const diagramText = {
     hybrid: { en: 'Dense + BM25', th: 'Dense + BM25' } as L,
     rerank: { en: 'Hybrid + reranker', th: 'Hybrid + reranker' } as L,
     source: { en: 'From the team repository. This is retrieval coverage, not answer accuracy.', th: 'จาก repository ของทีม เป็นความครอบคลุมของ retrieval ไม่ใช่ความถูกต้องของคำตอบ' } as L,
+  },
+  parking: {
+    raw: { en: 'Raw detector output', th: 'ผลดิบจาก detector' } as L,
+    stable: { en: 'After hold and hysteresis', th: 'หลังใช้ hold และ hysteresis' } as L,
+    caption: { en: 'Why the status stops flickering (illustrative)', th: 'ทำไมสถานะจึงไม่กะพริบ (ภาพประกอบ)' } as L,
+  },
+  distill: {
+    teacher: { en: 'YOLO26x (teacher)', th: 'YOLO26x (teacher)' } as L,
+    student: { en: 'YOLO26n (student)', th: 'YOLO26n (student)' } as L,
+    device: { en: 'Runs on Jetson Nano', th: 'รันบน Jetson Nano' } as L,
+    caption: { en: 'Teacher-student distillation', th: 'การทำ distillation แบบ teacher-student' } as L,
+  },
+  validation: {
+    train: { en: 'Train', th: 'Train' } as L,
+    valid: { en: 'Validation', th: 'Validation' } as L,
+    earlier: { en: 'Earlier rows', th: 'แถวช่วงก่อน' } as L,
+    later: { en: 'Later rows', th: 'แถวช่วงหลัง' } as L,
+    caption: { en: 'Time-ordered split for the click-rate task (illustrative)', th: 'แบ่งตามลำดับเวลาสำหรับโจทย์ click-rate (ภาพประกอบ)' } as L,
   },
 };

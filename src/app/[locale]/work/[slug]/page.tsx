@@ -59,7 +59,7 @@ export default async function CaseStudy({ params }: Props) {
 
         <div className="grid gap-10 md:grid-cols-2 md:gap-12">
           <CaseSection title={ui.sections.mine[locale]}><CaseList items={p.mine} locale={locale} /></CaseSection>
-          <CaseSection title={ui.sections.team[locale]}><CaseList items={p.team} locale={locale} /></CaseSection>
+          {p.team.length > 0 ? <CaseSection title={ui.sections.team[locale]}><CaseList items={p.team} locale={locale} /></CaseSection> : null}
         </div>
 
         <CaseSection title={ui.sections.decisions[locale]}>
