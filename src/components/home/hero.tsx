@@ -1,22 +1,43 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, EnvelopeSimple, GithubLogo } from '@phosphor-icons/react/dist/ssr';
+import Link from 'next/link';
+import { ArrowUpRight, Car, EnvelopeSimple, GithubLogo, MagnifyingGlass, Storefront } from '@phosphor-icons/react/dist/ssr';
 import { Button } from '@/components/ui/button';
-import { containerClass } from '@/components/layout/section';
 import { hero, person, ui } from '@/content/site';
 import type { Locale } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
+
+const problemIcons = { car: Car, store: Storefront, search: MagnifyingGlass } as const;
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
+/**
+ * Full-bleed split: text on the left, aligned to the page container, and the photo filling the right half to the screen edge.
+ * On small screens the photo becomes a banner under the text.
+ */
 export function Hero({ locale }: { locale: Locale }) {
   return (
-    <section className={cn(containerClass, 'grid items-center gap-6 pb-8 pt-6 md:grid-cols-12 md:gap-12 md:pb-12 md:pt-10')}>
-      <div className="md:col-span-7">
-        <h1 className="hero-in text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.025em]" style={delay(0)}>
-          {hero.headline[locale]}
+    <section className="grid md:min-h-[27rem] md:grid-cols-[1.2fr_1fr]">
+      <div className="flex flex-col justify-center px-5 pb-8 pt-8 md:py-10 md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-12">
+        <h1 className="hero-in text-balance text-[clamp(2rem,3.9vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em]" style={delay(0)}>
+          {hero.headline.lead[locale]} <span className="text-accent">{hero.headline.accent[locale]}</span>
         </h1>
-        <p className="hero-in mt-4 max-w-[32rem] text-base text-muted sm:mt-6 sm:text-lg" style={delay(120)}>{hero.sub[locale]}</p>
+        <p className="hero-in mt-4 max-w-[30rem] text-base text-muted sm:mt-6 sm:text-lg" style={delay(120)}>{hero.sub[locale]}</p>
+        <ul className="hero-in mt-5 hidden flex-wrap gap-2 sm:flex" style={delay(180)}>
+          {hero.problems.map((p) => {
+            const Icon = problemIcons[p.icon];
+            return (
+              <li key={p.slug}>
+                <Link
+                  href={`/${locale}/work/${p.slug}`}
+                  className="flex min-h-11 items-center gap-2 rounded-ui border border-rule bg-surface px-3 text-sm transition-colors hover:border-ink"
+                >
+                  <Icon size={18} className="shrink-0 text-accent" aria-hidden="true" />
+                  {p.text[locale]}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
         <div className="hero-in mt-6 flex flex-wrap gap-3 sm:mt-8" style={delay(240)}>
           <Button asChild size="lg">
             <a href={`mailto:${person.email}`}><EnvelopeSimple size={20} aria-hidden="true" />{ui.email[locale]}</a>
@@ -27,8 +48,15 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="hero-in md:col-span-5" style={delay(180)}>
-        <Image src="/profile.jpg" alt={hero.photoAlt[locale]} width={720} height={720} priority sizes="(min-width: 768px) 420px, 90vw" className="aspect-[2/1] w-full sm:aspect-[4/3] rounded-ui border border-rule object-cover object-[50%_72%] sm:object-[50%_30%] md:aspect-[5/4]" />
+      <div className="hero-in relative aspect-[16/9] md:aspect-auto" style={delay(180)}>
+        <Image
+          src="/profile-hero.jpg"
+          alt={hero.photoAlt[locale]}
+          fill
+          priority
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover object-[50%_72%] md:object-[50%_38%]"
+        />
       </div>
     </section>
   );

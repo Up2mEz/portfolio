@@ -9,14 +9,21 @@ export const person = {
 };
 
 export const hero = {
+  /** The accent part is set in the accent color. */
   headline: {
-    en: 'I build AI, then check whether it works.',
-    th: 'ผมสร้างระบบ AI แล้วลงมือวัดว่ามันใช้ได้จริงไหม',
-  } as L,
+    lead: { en: 'I use AI on the', th: 'ผมใช้ AI แก้' } as L,
+    accent: { en: 'problems around me.', th: 'ปัญหาที่อยู่รอบตัว' } as L,
+  },
   sub: {
-    en: 'Third-year AI student at KMITL. RAG, computer vision and LLM serving, with the results and the limits written next to each.',
-    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG, computer vision และ LLM serving ทุกงานมีผลลัพธ์และข้อจำกัดเขียนไว้คู่กัน',
+    en: 'Third-year AI student at KMITL. I pick a real problem, build the model, then measure whether it solves it.',
+    th: 'นักศึกษา AI ปี 3 สจล. ผมเลือกปัญหาจริง สร้างโมเดล แล้ววัดว่ามันแก้ปัญหานั้นได้จริงไหม',
   } as L,
+  /** The problems behind the projects, each linking to its case study. */
+  problems: [
+    { slug: 'parking-guidance', icon: 'car', text: { en: 'Finding a free parking space', th: 'หาช่องจอดรถว่าง' } },
+    { slug: 'merchant-lending', icon: 'store', text: { en: 'Lending to small shops', th: 'ปล่อยสินเชื่อให้ร้านค้าเล็ก ๆ' } },
+    { slug: 'thai-ncd-rag', icon: 'search', text: { en: 'Searching long clinical guidelines', th: 'ค้นแนวปฏิบัติทางคลินิกที่ยาวมาก' } },
+  ] as { slug: string; icon: 'car' | 'store' | 'search'; text: L }[],
   photoAlt: { en: 'Thanakrit Samoena in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
 };
 
