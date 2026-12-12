@@ -1,30 +1,7 @@
-import type { L } from '@/lib/i18n';
+import type { Project } from './types';
 
 // Every claim traces to the owner's confirmed experience register (evidence IDs below).
 // Set visible: false to keep a project out of the build until role and results are confirmed.
-
-export type Decision = { title: L; body: L };
-
-export type Project = {
-  slug: string;
-  visible: boolean;
-  evidence: string;
-  title: string;
-  year: string;
-  kind: L;
-  context: L;
-  oneLine: L;
-  metric: { value: string; label: L };
-  mine: L[];
-  team: L[];
-  decisions: Decision[];
-  result: L;
-  chart?: 'recall';
-  limits: L;
-  stack: string[];
-  link?: { href: string; label: L };
-  privateNote?: L;
-};
 
 export const projects: Project[] = [
   {
@@ -33,58 +10,61 @@ export const projects: Project[] = [
     evidence: 'E001',
     title: 'Thai NCD RAG',
     year: '2026',
-    kind: { en: 'Team project, retrieval research', th: 'โครงการทีม งานวิจัยด้าน retrieval' },
+    icon: 'search',
+    kind: { en: 'Team project, retrieval research', th: 'โปรเจกต์ทีม งานวิจัยด้าน retrieval' },
+    role: {
+      en: 'I built the retrieval and answering parts, and ran the retrieval experiments.',
+      th: 'ผมทำส่วน retrieval กับส่วนตอบคำถาม และทดลองเปรียบเทียบวิธีค้น',
+    },
     context: {
       en: 'A question-answering system over Thai clinical guidelines for non-communicable diseases. Every answer has to cite the passage it came from.',
       th: 'ระบบถามตอบจากแนวปฏิบัติทางคลินิกภาษาไทยของโรคไม่ติดต่อเรื้อรัง ทุกคำตอบต้องอ้างอิงย่อหน้าที่ใช้ตอบ',
     },
-    oneLine: {
-      en: 'I built retrieval and answering, and ran the experiments on how to retrieve.',
-      th: 'ผมทำส่วน retrieval กับการตอบคำถาม และทดลองเปรียบเทียบวิธีค้น',
-    },
-    metric: { value: '80.8% → 88.5%', label: { en: 'Recall@5, dense vs hybrid retrieval, 52 test questions', th: 'Recall@5 ของ dense เทียบกับ hybrid คำถามทดสอบ 52 ข้อ' } },
+    metric: { kind: 'range', from: 80.8, to: 88.5, unit: '%', decimals: 1 },
+    metricLabel: { en: 'Recall@5, dense vs hybrid retrieval, 52 test questions', th: 'Recall@5 ของ dense เทียบกับ hybrid คำถามทดสอบ 52 ข้อ' },
+    diagram: 'retrieval',
     mine: [
       { en: 'Retrieval (team Track B): chunking, dense and keyword search, reranking.', th: 'ส่วน retrieval (Track B ของทีม): chunking, ค้นแบบ dense และ keyword, reranking' },
       { en: 'Question answering, evaluation and safety (Track C): citation checks and guardrails.', th: 'ส่วนตอบคำถาม ประเมินผล และความปลอดภัย (Track C): ตรวจ citation และ guardrails' },
       { en: 'Corpus cleanup and OCR review for the guideline documents.', th: 'ช่วยทำความสะอาด corpus และตรวจ OCR ของเอกสารแนวปฏิบัติ' },
     ],
     team: [
-      { en: 'Dataset construction and the gold answers were led by a teammate.', th: 'การสร้างชุดข้อมูลและคำตอบอ้างอิงนำโดยเพื่อนร่วมทีม' },
-      { en: 'Teammates reviewed the gold answers for fidelity to the source.', th: 'เพื่อนร่วมทีมตรวจความตรงของคำตอบอ้างอิงกับต้นฉบับ' },
+      { en: 'A teammate led the dataset and the gold answers.', th: 'เพื่อนร่วมทีมนำการสร้างชุดข้อมูลและคำตอบอ้างอิง' },
+      { en: 'Teammates checked the gold answers against the source documents.', th: 'เพื่อนร่วมทีมตรวจคำตอบอ้างอิงเทียบกับเอกสารต้นฉบับ' },
     ],
     decisions: [
       {
-        title: { en: 'Search small, answer with big', th: 'ค้นด้วยชิ้นเล็ก ตอบด้วยบริบทใหญ่' },
+        title: { en: 'Parent-child chunks', th: 'Parent-child chunk' },
         body: {
-          en: 'Parent-child chunking. Retrieval matches 128-token passages, then returns their 512-token parent chunk so the model sees the surrounding context.',
-          th: 'ใช้ parent-child chunking ค้นด้วยช่วง 128 token แล้วคืน parent chunk 512 token เพื่อให้โมเดลเห็นบริบทรอบข้าง',
+          en: 'Retrieval matches 128-token passages and returns the 512-token chunk around each match, so the model sees the text surrounding the hit.',
+          th: 'ค้นด้วยช่วง 128 token แล้วคืน chunk 512 token ที่ครอบช่วงนั้นอยู่ เพื่อให้โมเดลเห็นข้อความรอบ ๆ ที่ค้นเจอ',
         },
       },
       {
-        title: { en: 'Add keyword search to dense retrieval', th: 'เพิ่มการค้นด้วย keyword เข้ากับ dense' },
+        title: { en: 'Keyword search next to dense retrieval', th: 'ใช้ keyword search คู่กับ dense' },
         body: {
-          en: 'Dense retrieval (bge-m3) was combined with BM25 over character 3-grams, which suits Thai text that has no spaces between words. A reranker was tested on top.',
-          th: 'รวม dense retrieval (bge-m3) กับ BM25 แบบ character 3-gram ซึ่งเหมาะกับภาษาไทยที่ไม่มีช่องว่างระหว่างคำ และทดสอบ reranker เพิ่มอีกชั้น',
+          en: 'Dense retrieval (bge-m3) was combined with BM25 over character 3-grams, because Thai has no spaces between words. A reranker was tested on top as a separate step.',
+          th: 'รวม dense retrieval (bge-m3) กับ BM25 แบบ character 3-gram เพราะภาษาไทยไม่มีช่องว่างระหว่างคำ และทดสอบ reranker เป็นอีกขั้นหนึ่ง',
         },
       },
       {
-        title: { en: 'Compare workflows, not just models', th: 'เปรียบเทียบ workflow ไม่ใช่แค่โมเดล' },
+        title: { en: 'Three workflows on the same questions', th: 'สาม workflow บนคำถามชุดเดียวกัน' },
         body: {
-          en: 'A fixed pipeline, a LangGraph workflow and a ReAct agent were run on the same questions, with a local web demo for manual checks.',
-          th: 'รัน fixed pipeline, LangGraph และ ReAct agent บนคำถามชุดเดียวกัน พร้อมเดโมเว็บบนเครื่องสำหรับตรวจด้วยมือ',
+          en: 'The team ran a fixed pipeline, a LangGraph workflow and a ReAct agent on the same questions, and built a local web demo for manual checks.',
+          th: 'ทีมรัน fixed pipeline, LangGraph และ ReAct agent บนคำถามชุดเดียวกัน และสร้างเดโมเว็บบนเครื่องไว้ตรวจด้วยมือ',
         },
       },
     ],
     result: {
-      en: 'On 52 answerable test questions, Recall@5 was 80.8% for dense, 88.5% for hybrid and 91.3% for hybrid with reranking. Dense and hybrid both used parent-child chunking already, so the gain comes from adding keyword search.',
-      th: 'บนคำถามทดสอบที่ตอบได้ 52 ข้อ Recall@5 ของ dense เท่ากับ 80.8% ของ hybrid 88.5% และของ hybrid พร้อม reranking 91.3% ทั้ง dense และ hybrid ใช้ parent-child chunking อยู่แล้ว ผลที่เพิ่มจึงมาจากการเพิ่ม keyword search',
+      en: 'On 52 answerable test questions, Recall@5 was 80.8% for dense, 88.5% for hybrid and 91.3% for hybrid with reranking. Dense and hybrid both used parent-child chunks already, so the gain comes from adding keyword search.',
+      th: 'บนคำถามทดสอบที่ตอบได้ 52 ข้อ Recall@5 ของ dense เท่ากับ 80.8% ของ hybrid 88.5% และของ hybrid พร้อม reranker 91.3% ทั้ง dense และ hybrid ใช้ parent-child chunk อยู่แล้ว ผลที่เพิ่มจึงมาจากการเพิ่ม keyword search',
     },
     chart: 'recall',
     limits: {
-      en: 'The test set is small. Recall@5 measures whether the right passage was retrieved, not whether the answer was correct. Answers were judged by an LLM. Chunk sizes were chosen on pilot data, so I do not claim parent-child chunking beat fixed-size chunks on the test set. There is no clinical validation and the system is not for patient care. Figures are as reported in the team repository.',
-      th: 'ชุดทดสอบมีขนาดเล็ก Recall@5 วัดว่าดึงย่อหน้าที่ถูกต้องมาได้หรือไม่ ไม่ใช่ว่าคำตอบถูกหรือไม่ คำตอบถูกตัดสินโดย LLM ขนาด chunk เลือกจากข้อมูลนำร่อง ผมจึงไม่อ้างว่า parent-child ชนะ fixed-size บนชุดทดสอบ ไม่มีการตรวจสอบทางคลินิกและไม่ใช้กับผู้ป่วยจริง ตัวเลขอ้างอิงตามที่รายงานใน repository ของทีม',
+      en: 'The test set is small. Recall@5 only says whether the right passage was retrieved, not whether the answer was right, and an LLM judged the answers. Chunk sizes were picked on pilot data, so the test set does not show parent-child chunks beating fixed-size ones. There is no clinical validation and the system is not meant for patient care. All figures come from the team repository.',
+      th: 'ชุดทดสอบมีขนาดเล็ก Recall@5 บอกแค่ว่าดึงย่อหน้าที่ถูกต้องมาได้หรือไม่ ไม่ได้บอกว่าคำตอบถูก และคำตอบถูกตัดสินโดย LLM ขนาด chunk เลือกจากข้อมูลนำร่อง ชุดทดสอบจึงไม่ได้แสดงว่า parent-child ชนะ fixed-size ไม่มีการตรวจสอบทางคลินิกและระบบไม่ได้ไว้ใช้กับผู้ป่วยจริง ตัวเลขทั้งหมดมาจาก repository ของทีม',
     },
-    stack: ['Python', 'bge-m3', 'BM25', 'LangGraph', 'Typhoon'],
+    tools: ['Python', 'LangGraph', 'bge-m3', 'BM25', 'Typhoon'],
     link: { href: 'https://github.com/Chaiporn2005/thai-ncd-guideline-qa', label: { en: 'Team repository on GitHub', th: 'Repository ของทีมบน GitHub' } },
   },
   {
@@ -93,37 +73,40 @@ export const projects: Project[] = [
     evidence: 'E002',
     title: 'Merchant Lending Platform',
     year: '2026',
+    icon: 'store',
     kind: { en: 'Team prototype, NTT DATA Digital Innovation Challenge', th: 'ต้นแบบของทีม NTT DATA Digital Innovation Challenge' },
+    role: {
+      en: 'I did the merchant analysis and the business plan, and built part of the app.',
+      th: 'ผมวิเคราะห์กลุ่มร้านค้า เขียนแผนธุรกิจ และพัฒนาแอปบางส่วน',
+    },
     context: {
       en: 'Small merchants without formal income records struggle to get loans, and lenders have little evidence to assess them. The team built a lending prototype around that gap.',
       th: 'ร้านค้ารายย่อยที่ไม่มีเอกสารรายได้ขอสินเชื่อได้ยาก และผู้ให้กู้มีหลักฐานน้อยในการประเมิน ทีมสร้างต้นแบบสินเชื่อเพื่อปิดช่องว่างนี้',
     },
-    oneLine: {
-      en: 'I analyzed the merchants and wrote the business plan, and built part of the app.',
-      th: 'ผมวิเคราะห์กลุ่มร้านค้า เขียนแผนธุรกิจ และพัฒนาส่วนหนึ่งของแอป',
-    },
-    metric: { value: 'Top 24', label: { en: 'Finalist, NTT DATA Digital Innovation Challenge 2026', th: 'เข้ารอบสุดท้าย NTT DATA Digital Innovation Challenge 2026' } },
+    metric: { kind: 'text', text: 'Top 24' },
+    metricLabel: { en: 'Finalist, NTT DATA Digital Innovation Challenge 2026', th: 'เข้ารอบสุดท้าย NTT DATA Digital Innovation Challenge 2026' },
+    diagram: 'lending',
     mine: [
-      { en: 'Business side: analyzed the target merchants and the gaps in existing lending processes, then developed the business plan.', th: 'ด้านธุรกิจ: วิเคราะห์กลุ่มร้านค้าเป้าหมายและช่องว่างของกระบวนการสินเชื่อเดิม แล้วจัดทำแผนธุรกิจ' },
+      { en: 'Business side: analyzed the target merchants and the gaps in existing lending, then developed the business plan.', th: 'ด้านธุรกิจ: วิเคราะห์กลุ่มร้านค้าเป้าหมายและช่องว่างของกระบวนการสินเชื่อเดิม แล้วจัดทำแผนธุรกิจ' },
       { en: 'Mobile loan application flows, daily QR-sales settlement and payment recovery.', th: 'flow การขอสินเชื่อบนมือถือ การ settlement ยอดขาย QR รายวัน และการติดตามชำระเงิน' },
       { en: 'Python document-review services, and a LangGraph prototype that checks balance continuity across bank statements and keeps a review trace.', th: 'บริการตรวจเอกสารด้วย Python และต้นแบบ LangGraph ที่ตรวจความต่อเนื่องของยอดคงเหลือในใบ statement พร้อมเก็บ trace การตรวจ' },
     ],
     team: [
-      { en: 'The rest of the system, including the bank and merchant back-end services and the back office, was built by teammates.', th: 'ส่วนอื่นของระบบ รวมถึงบริการหลังบ้านของธนาคารและร้านค้า และ back office พัฒนาโดยเพื่อนร่วมทีม' },
+      { en: 'Teammates built the rest of the system, including the bank and merchant back-end services and the back office.', th: 'เพื่อนร่วมทีมพัฒนาส่วนอื่นของระบบ รวมถึงบริการหลังบ้านของธนาคารและร้านค้า และ back office' },
     ],
     decisions: [
       {
-        title: { en: 'Tie repayment to daily sales', th: 'ผูกการชำระคืนกับยอดขายรายวัน' },
+        title: { en: 'Repayment from daily QR sales', th: 'หักชำระคืนจากยอดขาย QR รายวัน' },
         body: {
-          en: 'Repayment is settled from the merchant’s daily QR sales, which also gives the lender a running record of income.',
+          en: 'Repayment is taken from the merchant’s daily QR sales, which also gives the lender a running record of income.',
           th: 'การชำระคืนถูกหักจากยอดขาย QR รายวันของร้านค้า ซึ่งทำให้ผู้ให้กู้มีบันทึกรายได้ต่อเนื่องไปด้วย',
         },
       },
       {
-        title: { en: 'Staff decide, the system gathers evidence', th: 'เจ้าหน้าที่ตัดสิน ระบบรวบรวมหลักฐาน' },
+        title: { en: 'Staff make the call', th: 'เจ้าหน้าที่เป็นผู้ตัดสิน' },
         body: {
-          en: 'The document-review service prepares evidence and a trace for lending staff. It does not approve or reject a loan.',
-          th: 'บริการตรวจเอกสารเตรียมหลักฐานและ trace ให้เจ้าหน้าที่สินเชื่อ ระบบไม่อนุมัติหรือปฏิเสธสินเชื่อเอง',
+          en: 'The document-review service prepares evidence and a review trace for lending staff. It never approves or rejects a loan.',
+          th: 'บริการตรวจเอกสารเตรียมหลักฐานและ trace การตรวจให้เจ้าหน้าที่สินเชื่อ ระบบไม่อนุมัติหรือปฏิเสธสินเชื่อเอง',
         },
       },
     ],
@@ -132,13 +115,13 @@ export const projects: Project[] = [
       th: 'ทีมเข้ารอบ 24 ทีมสุดท้ายและมีเดโมที่ใช้งานได้ ผมยังไม่มีผลลัพธ์เชิงตัวเลขทางธุรกิจหรือโมเดลที่จะรายงาน',
     },
     limits: {
-      en: 'This is a prototype built on synthetic data. It has had no production use, no real money and no live model acceptance. The LangGraph workflow is a prototype.',
-      th: 'เป็นต้นแบบที่ใช้ข้อมูลสังเคราะห์ ไม่เคยใช้งานจริง ไม่มีเงินจริง และไม่ผ่านการยอมรับโมเดลในการใช้งานจริง workflow LangGraph เป็นเพียงต้นแบบ',
+      en: 'This is a prototype on synthetic data. It has had no production use, no real money and no live model acceptance, and the LangGraph workflow is a prototype too.',
+      th: 'เป็นต้นแบบที่ใช้ข้อมูลสังเคราะห์ ไม่เคยใช้งานจริง ไม่มีเงินจริง และไม่ผ่านการยอมรับโมเดลในการใช้งานจริง workflow LangGraph ก็เป็นเพียงต้นแบบ',
     },
-    stack: ['Flutter', 'Python', 'LangGraph', 'Go', 'Next.js'],
+    tools: ['Flutter', 'Python', 'LangGraph'],
     privateNote: {
       en: 'The source repository is private, so there is no code link.',
-      th: 'repository ของโครงการเป็น private จึงไม่มีลิงก์โค้ด',
+      th: 'repository ของโปรเจกต์เป็น private จึงไม่มีลิงก์โค้ด',
     },
   },
   {
@@ -147,37 +130,40 @@ export const projects: Project[] = [
     evidence: 'E004',
     title: 'Mango LLM Serving',
     year: '2026',
-    kind: { en: 'Team project, performance analysis', th: 'โครงการทีม วิเคราะห์ประสิทธิภาพ' },
+    icon: 'gauge',
+    kind: { en: 'Team project, performance analysis', th: 'โปรเจกต์ทีม วิเคราะห์ประสิทธิภาพ' },
+    role: {
+      en: 'I worked out where the A100 was the bottleneck and proposed the settings. The team built and tuned the final setup.',
+      th: 'ผมวิเคราะห์ว่าคอขวดของ A100 อยู่ตรงไหนและเสนอค่าตั้ง ทีมเป็นผู้พัฒนาและปรับค่าสุดท้าย',
+    },
     context: {
       en: 'Serve an LLM on one NVIDIA A100 (40 GB) so that requests meet their latency target while using as little energy as possible.',
       th: 'ให้บริการ LLM บน NVIDIA A100 (40 GB) หนึ่งตัว ให้ request ผ่านเป้า latency โดยใช้พลังงานน้อยที่สุด',
     },
-    oneLine: {
-      en: 'I analyzed the bottlenecks and proposed settings. The team built and tuned the final setup.',
-      th: 'ผมวิเคราะห์คอขวดและเสนอค่าตั้ง ทีมเป็นผู้พัฒนาและปรับค่าสุดท้าย',
-    },
-    metric: { value: '3.64x', label: { en: 'On-time requests per joule vs BF16 baseline (team result)', th: 'on-time requests ต่อ joule เทียบ baseline BF16 (ผลของทีม)' } },
+    metric: { kind: 'multiplier', value: 3.64, decimals: 2 },
+    metricLabel: { en: 'On-time requests per joule vs the BF16 baseline (team result)', th: 'on-time requests ต่อ joule เทียบ baseline BF16 (ผลของทีม)' },
+    diagram: 'tokens',
     mine: [
-      { en: 'Analyzed prefill bottlenecks and the hardware memory limits to guide which experiments to run.', th: 'วิเคราะห์คอขวดของ prefill และข้อจำกัดหน่วยความจำฮาร์ดแวร์ เพื่อชี้ว่าควรทดลองอะไร' },
+      { en: 'Analyzed prefill bottlenecks and the hardware memory limits to decide which experiments to run.', th: 'วิเคราะห์คอขวดของ prefill และข้อจำกัดหน่วยความจำฮาร์ดแวร์ เพื่อเลือกว่าจะทดลองอะไร' },
       { en: 'Proposed batch token budgets, a prefill limit for long prompts, and a thinking-token budget that leaves room for the final answer.', th: 'เสนอ batch token budget, ขีดจำกัด prefill สำหรับ prompt ยาว และ thinking-token budget ที่เผื่อพื้นที่ไว้ตอบ' },
       { en: 'Researched and proposed quantization approaches.', th: 'ค้นคว้าและเสนอแนวทาง quantization' },
     ],
     team: [
-      { en: 'Implementing the INT8 quantizer, the scheduler and adaptive speculative decoding, and choosing the final settings, were team work.', th: 'การเขียน INT8 quantizer, scheduler, adaptive speculative decoding และการเลือกค่าสุดท้ายเป็นงานของทีม' },
+      { en: 'The team implemented the INT8 quantizer, the scheduler and adaptive speculative decoding, and chose the final settings.', th: 'ทีมเขียน INT8 quantizer, scheduler และ adaptive speculative decoding และเลือกค่าสุดท้าย' },
     ],
     decisions: [
       {
-        title: { en: 'Budget tokens by what the hardware can hold', th: 'กำหนด token ตามที่ฮาร์ดแวร์รับไหว' },
+        title: { en: 'Token budgets from the memory limit', th: 'ตั้ง token budget จากขีดจำกัดหน่วยความจำ' },
         body: {
-          en: 'Batch size and prompt length were limited by memory on the A100, so the budgets started from the memory limit instead of from a default.',
-          th: 'ขนาด batch และความยาว prompt ถูกจำกัดด้วยหน่วยความจำของ A100 จึงตั้ง budget จากขีดจำกัดหน่วยความจำ ไม่ใช่ค่าเริ่มต้น',
+          en: 'Batch size and prompt length are capped by the A100’s memory, so I proposed budgets that start from that limit instead of a default value.',
+          th: 'ขนาด batch และความยาว prompt ถูกจำกัดด้วยหน่วยความจำของ A100 ผมจึงเสนอ budget ที่เริ่มจากขีดจำกัดนั้น ไม่ใช่ค่าเริ่มต้น',
         },
       },
       {
-        title: { en: 'Reserve room for the answer', th: 'เผื่อพื้นที่ไว้สำหรับคำตอบ' },
+        title: { en: 'Room left for the final answer', th: 'เหลือที่ไว้สำหรับคำตอบสุดท้าย' },
         body: {
-          en: 'A reasoning model can spend its whole token allowance thinking. A thinking-token budget keeps space for the final answer.',
-          th: 'โมเดลแบบ reasoning อาจใช้ token หมดไปกับการคิด thinking-token budget จึงเผื่อที่ไว้สำหรับคำตอบสุดท้าย',
+          en: 'A reasoning model can spend its whole token allowance thinking. A thinking-token budget makes sure space is left for the answer.',
+          th: 'โมเดลแบบ reasoning อาจใช้ token หมดไปกับการคิด thinking-token budget ทำให้เหลือที่ไว้สำหรับคำตอบเสมอ',
         },
       },
     ],
@@ -186,13 +172,18 @@ export const projects: Project[] = [
       th: 'ค่าสุดท้ายของทีมผ่านเป้า latency ครบทั้ง 300 request และได้ on-time requests ต่อ joule เป็น 3.64 เท่าของ baseline BF16 ที่ power limit 400 W',
     },
     limits: {
-      en: 'The 3.64x figure measures energy efficiency, not latency speed-up. It is the team’s result and cannot be credited to my proposals alone. Figures are as reported in the team repository.',
-      th: 'ตัวเลข 3.64 เท่าวัดประสิทธิภาพพลังงาน ไม่ใช่ความเร็ว latency เป็นผลของทีมและไม่ใช่ผลจากข้อเสนอของผมเพียงอย่างเดียว ตัวเลขอ้างอิงตามที่รายงานใน repository ของทีม',
+      en: 'The 3.64x figure measures energy efficiency, not latency speed-up. It is the team’s result and cannot be credited to my proposals alone. All figures come from the team repository.',
+      th: 'ตัวเลข 3.64 เท่าวัดประสิทธิภาพพลังงาน ไม่ใช่ความเร็ว latency เป็นผลของทีมและไม่ได้มาจากข้อเสนอของผมเพียงอย่างเดียว ตัวเลขทั้งหมดมาจาก repository ของทีม',
     },
-    stack: ['vLLM', 'INT8 W8A8', 'Speculative decoding', 'NVIDIA A100'],
+    tools: ['vLLM', 'INT8 W8A8', 'Speculative decoding', 'NVIDIA A100'],
     link: { href: 'https://github.com/Up2mEz/Mango-Optimization', label: { en: 'Team repository on GitHub', th: 'Repository ของทีมบน GitHub' } },
   },
 ];
 
 export const visibleProjects = projects.filter((p) => p.visible);
 export const getProject = (slug: string) => visibleProjects.find((p) => p.slug === slug);
+export const nextProject = (slug: string): Project | undefined => {
+  const i = visibleProjects.findIndex((p) => p.slug === slug);
+  return visibleProjects[(i + 1) % visibleProjects.length];
+};
+export const projectUsingTool = (tool: string) => visibleProjects.find((p) => p.tools.includes(tool));

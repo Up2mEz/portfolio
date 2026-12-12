@@ -1,5 +1,11 @@
 import { notFound } from 'next/navigation';
-import { About, Contact, Hero, Recognition, Skills, WorkIndex } from '@/components/sections';
+import { About } from '@/components/home/about';
+import { Contact } from '@/components/home/contact';
+import { Hero } from '@/components/home/hero';
+import { Recognition } from '@/components/home/recognition';
+import { Tools } from '@/components/home/tools';
+import { ToolsMarquee } from '@/components/home/tools-marquee';
+import { WorkGrid } from '@/components/home/work-grid';
 import { isLocale } from '@/lib/i18n';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -8,10 +14,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <Hero locale={locale} />
+      <ToolsMarquee locale={locale} />
       <Recognition locale={locale} />
-      <WorkIndex locale={locale} />
+      <WorkGrid locale={locale} />
       <About locale={locale} />
-      <Skills locale={locale} />
+      <Tools locale={locale} />
       <Contact locale={locale} />
     </>
   );

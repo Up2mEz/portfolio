@@ -1,0 +1,38 @@
+import type { L } from '@/lib/i18n';
+
+export type Metric =
+  | { kind: 'range'; from: number; to: number; unit: string; decimals: number }
+  | { kind: 'multiplier'; value: number; decimals: number }
+  | { kind: 'text'; text: string };
+
+export type DiagramId = 'retrieval' | 'lending' | 'tokens';
+export type ProjectIcon = 'search' | 'store' | 'gauge';
+
+export type Decision = { title: L; body: L };
+
+export type Project = {
+  slug: string;
+  visible: boolean;
+  /** Entry in the experience register that backs this page. */
+  evidence: string;
+  title: string;
+  year: string;
+  icon: ProjectIcon;
+  kind: L;
+  /** One line on my part, shown on the card. */
+  role: L;
+  context: L;
+  metric: Metric;
+  metricLabel: L;
+  diagram: DiagramId;
+  mine: L[];
+  team: L[];
+  decisions: Decision[];
+  result: L;
+  chart?: 'recall';
+  limits: L;
+  /** Names must match lib/tools.ts to get a logo; others render as text. */
+  tools: string[];
+  link?: { href: string; label: L };
+  privateNote?: L;
+};

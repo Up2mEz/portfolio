@@ -10,84 +10,114 @@ export const person = {
 
 export const hero = {
   headline: {
-    en: 'Thanakrit Samoenar. AI engineering student at KMITL.',
-    th: 'ธนกฤต เสมอหน้า นักศึกษาปัญญาประดิษฐ์ ปี 3 สจล.',
+    en: 'I turn long documents into answers you can check.',
+    th: 'ผมเปลี่ยนเอกสารยาว ๆ ให้เป็นคำตอบที่ตรวจสอบได้',
   } as L,
   sub: {
-    en: 'I work on RAG and LLM serving, and wrote the business plan for a Top 24 lending prototype.',
-    th: 'ผมทำงานด้าน RAG และ LLM serving และเขียนแผนธุรกิจของต้นแบบระบบสินเชื่อที่เข้ารอบ 24 ทีมสุดท้าย',
+    en: 'Third-year AI student at KMITL. RAG, LLM serving, and the business plan for a lending prototype.',
+    th: 'นักศึกษา AI ปี 3 สจล. ทำ RAG, LLM serving และแผนธุรกิจของต้นแบบระบบสินเชื่อ',
+  } as L,
+  status: {
+    en: 'Open to a summer internship, May to July',
+    th: 'หาฝึกงานช่วง summer พฤษภาคมถึงกรกฎาคม',
   } as L,
   photoAlt: { en: 'Thanakrit Samoenar in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
 };
 
 export const recognition: { rank: L; event: string; note?: L; year: string }[] = [
-  { rank: { en: '2nd place', th: 'อันดับ 2' }, event: 'Codex Meetup Bangkok', note: { en: 'Flood Readiness Copilot. Ranked by community vote among 10 teams.', th: 'Flood Readiness Copilot จัดอันดับด้วยคะแนนโหวตของ 10 ทีม' }, year: '2026' },
-  { rank: { en: '3rd place', th: 'อันดับ 3' }, event: 'Edge-AI for Intelligent Transport Systems Hackathon (Super AI SS6)', year: '2026' },
-  { rank: { en: 'Top 24 finalist', th: 'เข้ารอบ 24 ทีมสุดท้าย' }, event: 'NTT DATA Digital Innovation Challenge', note: { en: 'Merchant Lending Platform, with my team.', th: 'Merchant Lending Platform กับทีมของผม' }, year: '2026' },
+  { rank: { en: '2nd place', th: 'อันดับ 2' }, event: 'Codex Meetup Bangkok', note: { en: 'Flood Readiness Copilot, ranked by community vote among 10 teams', th: 'Flood Readiness Copilot จัดอันดับด้วยคะแนนโหวตของ 10 ทีม' }, year: '2026' },
+  { rank: { en: '3rd place', th: 'อันดับ 3' }, event: 'Edge-AI for Intelligent Transport Systems Hackathon', note: { en: 'Super AI SS6', th: 'Super AI SS6' }, year: '2026' },
+  { rank: { en: 'Top 24 finalist', th: 'เข้ารอบ 24 ทีมสุดท้าย' }, event: 'NTT DATA Digital Innovation Challenge', note: { en: 'Merchant Lending Platform, with my team', th: 'Merchant Lending Platform กับทีมของผม' }, year: '2026' },
 ];
 
 export const about = {
   body: {
-    en: 'I am a third-year student in Artificial Intelligence Technology at KMITL (2024-present). My project work so far covers retrieval experiments for Thai clinical guidelines, an analysis of LLM serving on an A100, and the analysis, business plan and part of the build for a merchant lending prototype. I am looking for a summer internship (May to July) and can work remotely.',
-    th: 'ผมเป็นนักศึกษาปี 3 สาขาเทคโนโลยีปัญญาประดิษฐ์ สจล. (2567 ถึงปัจจุบัน) งานโครงการที่ผ่านมาประกอบด้วยการทดลอง retrieval สำหรับแนวปฏิบัติทางคลินิกภาษาไทย การวิเคราะห์ LLM serving บน A100 และการวิเคราะห์ แผนธุรกิจ และส่วนหนึ่งของการพัฒนาต้นแบบระบบสินเชื่อสำหรับร้านค้า ผมกำลังหาฝึกงานช่วง summer (พฤษภาคมถึงกรกฎาคม) และทำงานทางไกลได้',
+    en: 'This year I worked on three team projects. On the Thai clinical-guideline Q&A system I took retrieval. On the LLM-serving experiment I worked out what the A100 could hold. On the lending prototype I did the merchant analysis and the business plan, and built part of the app.',
+    th: 'ปีนี้ผมทำโปรเจกต์ทีมสามงาน ในระบบถามตอบแนวปฏิบัติทางคลินิกภาษาไทย ผมดูแลส่วน retrieval ในการทดลอง LLM serving ผมวิเคราะห์ว่า A100 รับอะไรไหว ส่วนต้นแบบระบบสินเชื่อ ผมวิเคราะห์กลุ่มร้านค้ากับเขียนแผนธุรกิจ และพัฒนาแอปบางส่วน',
   } as L,
+  facts: [
+    { icon: 'school', text: { en: 'Third year, B.Sc. Artificial Intelligence Technology, KMITL', th: 'ปี 3 วท.บ. เทคโนโลยีปัญญาประดิษฐ์ สจล.' } },
+    { icon: 'calendar', text: { en: 'Free May to July for an internship', th: 'ว่างฝึกงานช่วงพฤษภาคมถึงกรกฎาคม' } },
+    { icon: 'laptop', text: { en: 'Can work remotely. Hybrid or onsite depends on the dates', th: 'ทำงานทางไกลได้ ส่วน hybrid หรือ onsite ขึ้นกับช่วงเวลา' } },
+  ] as { icon: 'school' | 'calendar' | 'laptop'; text: L }[],
 };
 
-// Skills link to the case study where the skill was used. Skills without a case study are listed separately.
-export const skills: { group: L; used: { name: string; slugs: string[] }[] }[] = [
-  { group: { en: 'LLM systems', th: 'LLM systems' }, used: [
-    { name: 'RAG', slugs: ['thai-ncd-rag'] },
-    { name: 'Retrieval evaluation', slugs: ['thai-ncd-rag'] },
-    { name: 'LangGraph', slugs: ['thai-ncd-rag', 'merchant-lending'] },
-    { name: 'vLLM', slugs: ['mango-llm-serving'] },
-    { name: 'Quantization research', slugs: ['mango-llm-serving'] },
-  ] },
-  { group: { en: 'Programming', th: 'Programming' }, used: [
-    { name: 'Python', slugs: ['thai-ncd-rag', 'merchant-lending', 'mango-llm-serving'] },
-  ] },
-];
-
-export const skillsWithoutCaseStudy: string[] = [
-  'C++', 'PyTorch', 'TensorFlow', 'scikit-learn', 'Knowledge distillation', 'OpenCV', 'YOLO', 'OCR', 'NLTK', 'spaCy', 'FastAPI', 'Streamlit', 'Git', 'Jupyter',
+/** Tools on the résumé, grouped. Items without a logo render as text. Links to case studies are derived from projects.ts. */
+export const toolGroups: { group: L; items: string[] }[] = [
+  { group: { en: 'Languages', th: 'ภาษา' }, items: ['Python', 'C++'] },
+  { group: { en: 'LLM systems', th: 'LLM systems' }, items: ['LangGraph', 'vLLM', 'RAG', 'Retrieval evaluation', 'Quantization research'] },
+  { group: { en: 'Machine learning', th: 'Machine learning' }, items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Knowledge distillation'] },
+  { group: { en: 'Vision and NLP', th: 'Vision และ NLP' }, items: ['OpenCV', 'spaCy', 'YOLO', 'OCR', 'NLTK'] },
+  { group: { en: 'Building', th: 'การพัฒนา' }, items: ['FastAPI', 'Streamlit', 'Flutter', 'Git', 'Jupyter'] },
 ];
 
 export const ui = {
   nav: {
-    work: { en: 'Work', th: 'ผลงาน' },
+    work: { en: 'Projects', th: 'โปรเจกต์' },
     about: { en: 'About', th: 'เกี่ยวกับผม' },
-    skills: { en: 'Skills', th: 'ทักษะ' },
+    tools: { en: 'Tools', th: 'เครื่องมือ' },
     contact: { en: 'Contact', th: 'ติดต่อ' },
   },
   menu: { en: 'Menu', th: 'เมนู' } as L,
+  close: { en: 'Close', th: 'ปิด' } as L,
   skip: { en: 'Skip to content', th: 'ข้ามไปยังเนื้อหา' } as L,
   email: { en: 'Email me', th: 'ส่งอีเมล' } as L,
-  workTitle: { en: 'Work', th: 'ผลงาน' } as L,
-  workIntro: { en: 'Each page says what I did, what the team did, how it was measured and where the result stops.', th: 'แต่ละหน้าบอกว่าผมทำอะไร ทีมทำอะไร วัดผลอย่างไร และผลลัพธ์ครอบคลุมแค่ไหน' } as L,
+  toolsLabel: { en: 'Tools I use', th: 'เครื่องมือที่ใช้' } as L,
+  recognitionLabel: { en: 'Recognition', th: 'รางวัล' } as L,
+  workTitle: { en: 'Projects', th: 'โปรเจกต์' } as L,
+  workIntro: { en: 'Three team projects from 2026, with my part marked on each.', th: 'โปรเจกต์ทีมสามงานจากปี 2026 ทุกงานระบุว่าส่วนไหนเป็นของผม' } as L,
+  readMore: { en: 'Read the case study', th: 'อ่าน case study' } as L,
   aboutTitle: { en: 'About', th: 'เกี่ยวกับผม' } as L,
-  skillsTitle: { en: 'Skills', th: 'ทักษะ' } as L,
-  skillsNote: { en: 'Skills with a link were used in that project.', th: 'ทักษะที่มีลิงก์คือทักษะที่ใช้ในโครงการนั้น' } as L,
-  skillsOther: { en: 'Also on my résumé, no case study here yet', th: 'อยู่ใน résumé ของผมแต่ยังไม่มี case study ในเว็บนี้' } as L,
+  toolsTitle: { en: 'Tools', th: 'เครื่องมือ' } as L,
+  toolsIntro: { en: 'Tools with an underline were used in one of the projects above.', th: 'เครื่องมือที่มีเส้นใต้คือเครื่องมือที่ใช้ในโปรเจกต์ด้านบน' } as L,
   contactTitle: { en: 'Contact', th: 'ติดต่อ' } as L,
-  contactBody: { en: 'Email is the fastest way to reach me.', th: 'ติดต่อทางอีเมลเร็วที่สุด' } as L,
-  back: { en: 'All work', th: 'ผลงานทั้งหมด' } as L,
+  contactBody: { en: 'Email is the quickest way to reach me.', th: 'ติดต่อทางอีเมลเร็วที่สุด' } as L,
+  copy: { en: 'Copy email', th: 'คัดลอกอีเมล' } as L,
+  copied: { en: 'Copied', th: 'คัดลอกแล้ว' } as L,
+  back: { en: 'All projects', th: 'โปรเจกต์ทั้งหมด' } as L,
+  next: { en: 'Next project', th: 'โปรเจกต์ถัดไป' } as L,
   sections: {
     context: { en: 'Context', th: 'บริบท' },
     mine: { en: 'What I did', th: 'ส่วนที่ผมทำ' },
     team: { en: 'What the team did', th: 'ส่วนที่ทีมทำ' },
-    decisions: { en: 'Key decisions', th: 'การตัดสินใจหลัก' },
+    decisions: { en: 'Decisions', th: 'การตัดสินใจ' },
     result: { en: 'Result', th: 'ผลลัพธ์' },
     limits: { en: 'Limits', th: 'ข้อจำกัด' },
-    stack: { en: 'Tools', th: 'เครื่องมือ' },
-  },
-  chart: {
-    title: { en: 'Recall@5 on 52 answerable test questions', th: 'Recall@5 บนคำถามทดสอบที่ตอบได้ 52 ข้อ' } as L,
-    dense: { en: 'Dense only', th: 'Dense อย่างเดียว' } as L,
-    hybrid: { en: 'Dense + BM25 (hybrid)', th: 'Dense + BM25 (hybrid)' } as L,
-    rerank: { en: 'Hybrid + reranker', th: 'Hybrid + reranker' } as L,
-    source: { en: 'Source: team repository report. Retrieval coverage, not answer accuracy.', th: 'ที่มา: รายงานใน repository ของทีม เป็นความครอบคลุมของ retrieval ไม่ใช่ความถูกต้องของคำตอบ' } as L,
+    tools: { en: 'Tools', th: 'เครื่องมือ' },
   },
   meta: {
     title: { en: 'Thanakrit Samoenar | AI engineering portfolio', th: 'ธนกฤต เสมอหน้า | portfolio ด้าน AI engineering' } as L,
-    description: { en: 'Case studies in RAG, LLM serving and business analysis, with my role, results and limits for each.', th: 'case study ด้าน RAG, LLM serving และ business analysis พร้อมบทบาท ผลลัพธ์ และข้อจำกัดของแต่ละงาน' } as L,
+    description: { en: 'Case studies in RAG, LLM serving and business analysis, each with my role, the result and its limits.', th: 'case study ด้าน RAG, LLM serving และ business analysis พร้อมบทบาทของผม ผลลัพธ์ และข้อจำกัด' } as L,
+  },
+};
+
+export const diagramText = {
+  retrieval: {
+    query: { en: 'Query', th: 'คำถาม' } as L,
+    matched: { en: 'Matched: a 128-token passage', th: 'ค้นเจอ: ช่วง 128 token' } as L,
+    returned: { en: 'Returned: its 512-token parent chunk', th: 'ส่งให้โมเดล: parent chunk 512 token' } as L,
+    caption: { en: 'How parent-child retrieval works', th: 'parent-child retrieval ทำงานอย่างไร' } as L,
+  },
+  lending: {
+    steps: [
+      { en: 'Daily QR sales', th: 'ยอดขาย QR รายวัน' },
+      { en: 'Repayment settled', th: 'หักชำระคืน' },
+      { en: 'Evidence review', th: 'ตรวจหลักฐาน' },
+      { en: 'Staff decide', th: 'เจ้าหน้าที่ตัดสิน' },
+    ] as L[],
+    caption: { en: 'How a loan moves through the prototype', th: 'สินเชื่อเดินทางผ่านต้นแบบอย่างไร' } as L,
+  },
+  tokens: {
+    prompt: { en: 'Prompt (prefill)', th: 'Prompt (prefill)' } as L,
+    thinking: { en: 'Thinking budget', th: 'งบการคิด' } as L,
+    answer: { en: 'Reserved for the answer', th: 'เผื่อไว้สำหรับคำตอบ' } as L,
+    caption: { en: 'Token budget per request (proportions are illustrative)', th: 'งบ token ต่อ request (สัดส่วนเป็นภาพประกอบ)' } as L,
+  },
+  recall: {
+    title: { en: 'Recall@5 on 52 answerable test questions', th: 'Recall@5 บนคำถามทดสอบที่ตอบได้ 52 ข้อ' } as L,
+    dense: { en: 'Dense only', th: 'Dense อย่างเดียว' } as L,
+    hybrid: { en: 'Dense + BM25', th: 'Dense + BM25' } as L,
+    rerank: { en: 'Hybrid + reranker', th: 'Hybrid + reranker' } as L,
+    source: { en: 'From the team repository. This is retrieval coverage, not answer accuracy.', th: 'จาก repository ของทีม เป็นความครอบคลุมของ retrieval ไม่ใช่ความถูกต้องของคำตอบ' } as L,
   },
 };

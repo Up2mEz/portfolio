@@ -6,20 +6,55 @@
   --color-ink: #15171c;
   --color-muted: #4f5561;
   --color-accent: #b63a0a;
-  --color-rule: #c9cdd5;
-  --radius-ui: 4px;
+  --color-accent-soft: #f8e7df;
+  --color-rule: #d5d8df;
+  --radius-ui: 12px;
   --font-sans: var(--font-plex), var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 html[lang='th'] body { line-height: 1.8; }
 a { text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: var(--radius-ui); }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--color-accent); color: #fff; }
+
+/* ---------- Motion ----------
+   Every pre-state below only exists when JS is running (.js on <html>) and motion is allowed.
+   Without either, the page renders in its final state. */
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes progress { to { transform: scaleX(1); } }
+
+.hero-in { animation: rise 0.7s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; animation: progress linear both; animation-timeline: scroll(root); }
+}
+
+[data-step] { transition: opacity 0.5s ease, transform 0.6s var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 140ms + 200ms); }
+[data-grow] { transform-origin: left; transition: transform 0.9s var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 140ms + 200ms); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { transition: opacity 0.7s ease, transform 0.8s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+  .js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(18px); }
+  .js [data-reveal]:not(.is-in) [data-step] { opacity: 0; transform: translateY(8px); }
+  .js [data-reveal]:not(.is-in) [data-grow] { transform: scaleX(0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee-dup { display: none; }
+  .marquee { mask-image: none; }
+  .hero-in { animation: none; }
+  .scroll-progress { display: none; }
 }

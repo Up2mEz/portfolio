@@ -30,3 +30,7 @@ Edit `src/content/projects.ts`. Each project needs: context, what I did, what th
 
 ## Deploy
 Import the repository into Vercel (framework preset: Next.js, no environment variables). Cloudflare Pages also works with the Next.js adapter.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for structure and rules, and [DESIGN.md](DESIGN.md) for the design system, motion and copy rules.

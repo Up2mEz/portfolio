@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Thai } from 'next/font/google';
-import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/layout/site-footer';
+import { SiteHeader } from '@/components/layout/site-header';
+import { RevealObserver } from '@/components/motion/reveal-observer';
 import { isLocale, locales } from '@/lib/i18n';
 import { ui } from '@/content/site';
 import '../globals.css';
@@ -29,14 +31,16 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} className={`${plex.variable} ${plexThai.variable} ${plexMono.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${plex.variable} ${plexThai.variable} ${plexMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a href="#main" className="fixed left-3 top-3 z-50 -translate-y-20 rounded-ui bg-ink px-4 py-2 text-paper focus:translate-y-0">{ui.skip[locale]}</a>
         <SiteHeader locale={locale} />
         <main id="main">{children}</main>
-        <footer className="border-t border-rule py-6 text-sm text-muted">
-          <div className="mx-auto max-w-[1120px] px-5 md:px-8">© 2026 Thanakrit Samoenar</div>
-        </footer>
+        <SiteFooter />
+        <RevealObserver />
       </body>
     </html>
   );
