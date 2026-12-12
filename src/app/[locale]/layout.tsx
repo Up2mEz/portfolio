@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Thai } from 'next/font/google';
+import { SiteHeader } from '@/components/site-header';
+import { isLocale, locales } from '@/lib/i18n';
+import { ui } from '@/content/site';
+import '../globals.css';
+
+const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap' });
+const plexThai = IBM_Plex_Sans_Thai({ subsets: ['thai', 'latin'], weight: ['400', '500', '600'], variable: '--font-plex-thai', display: 'swap' });
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
+
+export const dynamicParams = false;
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return {
+    title: ui.meta.title[locale],
+    description: ui.meta.description[locale],
+    alternates: { languages: { en: '/en', th: '/th' } },
+    icons: { icon: '/favicon.svg' },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+
+  return (
+    <html lang={locale} className={`${plex.variable} ${plexThai.variable} ${plexMono.variable}`}>
+      <body>
+        <a href="#main" className="fixed left-3 top-3 z-50 -translate-y-20 rounded-ui bg-ink px-4 py-2 text-paper focus:translate-y-0">{ui.skip[locale]}</a>
+        <SiteHeader locale={locale} />
+        <main id="main">{children}</main>
+        <footer className="border-t border-rule py-6 text-sm text-muted">
+          <div className="mx-auto max-w-[1120px] px-5 md:px-8">© 2026 Thanakrit Samoenar</div>
+        </footer>
+      </body>
+    </html>
+  );
+}
