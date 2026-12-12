@@ -11,13 +11,13 @@ const problemIcons = { car: Car, store: Storefront, search: MagnifyingGlass } as
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 /**
- * Full-bleed split: text on the left, aligned to the page container, and the photo filling the right half to the screen edge.
+ * Full-bleed split, starting under the floating header: text on the left, aligned to the page container, and the photo filling the right half to the screen edge.
  * On small screens the photo becomes a banner under the text.
  */
 export function Hero({ locale }: { locale: Locale }) {
   return (
-    <section className="grid bg-[radial-gradient(48rem_26rem_at_8%_0%,var(--color-accent-soft),transparent_72%)] md:min-h-[27rem] md:grid-cols-[1.2fr_1fr]">
-      <div className="flex flex-col justify-center px-5 pb-8 pt-8 md:py-10 md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-12">
+    <section className="-mt-[5rem] grid bg-[radial-gradient(52rem_30rem_at_8%_0%,var(--color-accent-soft),transparent_72%)] md:min-h-[32rem] md:grid-cols-[1.2fr_1fr]">
+      <div className="flex flex-col justify-center px-5 pb-8 pt-[7rem] md:pb-10 md:pt-[6.5rem] md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-12">
         <h1 className="hero-in text-balance text-[clamp(2rem,3.9vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em]" style={delay(0)}>
           {hero.headline.lead[locale]} <span className="text-accent">{hero.headline.accent[locale]}</span>
         </h1>
@@ -55,8 +55,9 @@ export function Hero({ locale }: { locale: Locale }) {
           fill
           priority
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[50%_72%] md:object-[50%_38%] md:[mask-image:linear-gradient(to_right,transparent,#000_26%)]"
+          className="object-cover object-[50%_72%] md:object-[50%_38%] md:[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.04)_6%,rgb(0_0_0/0.16)_14%,rgb(0_0_0/0.4)_24%,rgb(0_0_0/0.72)_34%,rgb(0_0_0/0.92)_44%,#000_54%)]"
         />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(200deg,transparent_55%,rgb(182_58_10/0.16))]" />
       </div>
     </section>
   );

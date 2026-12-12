@@ -16,7 +16,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero locale={locale} />
       <ToolsMarquee locale={locale} />
       <Recognition locale={locale} />
-      <WorkGrid locale={locale} />
+      <div className="mt-12 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--color-accent-soft)_55%,transparent)_18%,color-mix(in_oklab,var(--color-accent-soft)_55%,transparent)_82%,transparent)] pb-24">
+        <WorkGrid locale={locale} />
+      </div>
       <About locale={locale} />
       <Tools locale={locale} />
       <Contact locale={locale} />

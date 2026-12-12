@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { List, X } from '@phosphor-icons/react/dist/ssr';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { containerClass } from '@/components/layout/section';
+import { Monogram } from '@/components/brand/monogram';
 import { otherLocale, type Locale } from '@/lib/i18n';
 import { person, ui } from '@/content/site';
 import { cn } from '@/lib/utils';
@@ -44,22 +44,32 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const switchLabel = other === 'th' ? 'ไทย' : 'EN';
 
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper/90 backdrop-blur-sm">
-      <div className={cn(containerClass, 'flex h-16 items-center justify-between')}>
-        <Link href={home} className="flex min-h-11 items-center font-semibold tracking-tight">{person.name}</Link>
+    <header className="sticky top-3 z-30 mx-3 mb-3 mt-3 md:mx-6">
+      <div className="relative mx-auto flex h-14 max-w-[1056px] items-center justify-between rounded-ui border border-rule/70 bg-surface/75 pl-2.5 pr-2 shadow-card backdrop-blur-md md:pl-3 md:pr-2.5">
+        <Link href={home} className="group flex min-h-11 items-center gap-2.5 font-semibold tracking-tight">
+          <Monogram />
+          <span className="hidden sm:inline">{person.name}</span>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.id}
-              href={`${home}#${l.id}`}
-              aria-current={active === l.id ? 'true' : undefined}
-              className={cn('relative flex min-h-11 items-center px-3 text-[0.95rem] text-muted transition-colors hover:text-ink', active === l.id && 'text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-accent')}
-            >
-              {l.label[locale]}
-            </Link>
-          ))}
-          <Link href={switchHref} hrefLang={other} lang={other} className="ml-2 flex min-h-11 items-center rounded-ui border border-rule px-4 text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+          {links.map((l) => {
+            const current = active === l.id;
+            return (
+              <Link
+                key={l.id}
+                href={`${home}#${l.id}`}
+                aria-current={current ? 'true' : undefined}
+                className={cn(
+                  'flex min-h-9 items-center rounded-ui px-3.5 text-[0.95rem] transition-colors duration-200',
+                  current ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:bg-ink/5 hover:text-ink',
+                )}
+              >
+                {l.label[locale]}
+              </Link>
+            );
+          })}
+          <span aria-hidden="true" className="mx-2 h-5 w-px bg-rule" />
+          <Link href={switchHref} hrefLang={other} lang={other} className="flex min-h-9 items-center rounded-ui border border-rule px-3.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent">
             {switchLabel}
           </Link>
         </nav>
@@ -90,8 +100,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </SheetContent>
           </Sheet>
         </div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-ui">
+          <div className="scroll-progress" />
+        </div>
       </div>
-      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

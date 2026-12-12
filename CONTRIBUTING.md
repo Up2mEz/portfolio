@@ -9,6 +9,8 @@ npm run dev
 
 Run `npm run verify` before every commit. CI runs the same command.
 
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (Thai) for how to run the site, the Git flow, CI, and the deploy plan.
+
 ## Structure
 
 | Path | Holds |
