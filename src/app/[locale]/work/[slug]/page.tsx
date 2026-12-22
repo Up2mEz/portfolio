@@ -51,7 +51,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
 
-      <div data-reveal className="rounded-ui border border-rule bg-gradient-to-br from-surface via-surface to-accent-soft/60 p-6 shadow-card md:p-10" aria-hidden="true">
+      <div data-reveal className="glass-card p-6 md:p-10" aria-hidden="true">
         <ProjectDiagram id={p.diagram} locale={locale} />
       </div>
 
@@ -108,7 +108,7 @@ export default async function CaseStudy({ params }: Props) {
       {next ? (
       <Link
         href={`/${locale}/work/${next.slug}`}
-        className="group mt-16 flex items-center justify-between gap-4 rounded-ui border border-rule bg-surface p-6 transition-colors hover:border-ink"
+        className="group mt-16 flex items-center justify-between gap-4 glass-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card-hover"
       >
         <span>
           <span className="block text-sm text-muted">{ui.next[locale]}</span>

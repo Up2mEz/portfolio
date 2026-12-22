@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Thai } from 'next/font/google';
+import { LiquidGlass } from '@/components/effects/liquid-glass';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { RevealObserver } from '@/components/motion/reveal-observer';
@@ -41,6 +42,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main">{children}</main>
         <SiteFooter />
         <RevealObserver />
+        <LiquidGlass />
       </body>
     </html>
   );

@@ -106,3 +106,25 @@ CD (Continuous Delivery) คือการเอาเว็บที่ผ่�
 | แก้โค้ดแล้วหน้าเว็บไม่เปลี่ยนตอน `start` | `start` ไม่ hot reload ต้อง `npm run build` ใหม่ |
 | `verify` แดงที่ `check:content` | มีขีดยาว เบอร์โทร คำว่า GPA หรือคำต้องห้ามใน `src/` อ่านข้อความ error แล้วแก้ตามบรรทัดที่ระบุ |
 | CI แดงแต่เครื่องผ่าน | ดู log ที่แท็บ Actions มักเป็นเรื่อง Node เวอร์ชัน หรือไฟล์ที่ลืม commit |
+
+## 8. เวอร์ชันของดีไซน์ และวิธีย้อนกลับ
+
+| Tag | คืออะไร |
+| --- | --- |
+| `v1-classic` | การ์ดขาวทึบ ปุ่มมุม 12px |
+| `v2-mirror-glass` | ปุ่ม navbar และการ์ดแบบแก้ว |
+
+Tag คือป้ายชื่อที่ติดไว้กับ commit หนึ่งอัน ไม่ขยับตามงานใหม่
+
+**ดูเวอร์ชันเก่าในเครื่อง** (เว็บจริงไม่เปลี่ยน): `git switch --detach v1-classic` แล้ว `npm ci` และ `npm run dev` ดูเสร็จกลับด้วย `git switch main`
+
+**ย้อนเว็บจริงแบบถาวร:** v2 ทั้งหมดอยู่ใน commit เดียว จึงยกเลิกได้ด้วยคำสั่งเดียว งานอื่นที่ทำหลังจากนั้นไม่หาย
+
+```bash
+git switch main && git pull
+git switch -c revert/mirror-glass
+git revert v2-mirror-glass
+git push -u origin revert/mirror-glass   # แล้วเปิด PR และ merge ตามปกติ
+```
+
+**ย้อนเว็บจริงทันทีแบบชั่วคราว:** Vercel > Deployments > เลือกอันเก่า > Instant Rollback หลังทำแล้ว push ใหม่จะยังไม่ขึ้นเว็บจนกว่าจะกดยกเลิก rollback
