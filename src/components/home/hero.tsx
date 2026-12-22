@@ -6,23 +6,32 @@ import { Button } from '@/components/ui/button';
 import { hero, person, ui } from '@/content/site';
 import type { Locale } from '@/lib/i18n';
 
+const photo = '/hero-fuji.jpg';
+
 const problemIcons = { car: Car, store: Storefront, search: MagnifyingGlass } as const;
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 /**
- * Full-bleed split, starting under the floating header: text on the left, aligned to the page container, and the photo filling the right half to the screen edge.
- * On small screens the photo becomes a banner under the text.
+ * The photo fills the right side from head to shoes, with a blurred copy behind the whole section so its edge has no seam.
+ * In the source photo the person starts 25% from the left. The text column (md:w-[59%]) ends before that point
+ * (48% + 25% of 52% = 61% of the section), so text never covers them. Keep both widths in sync.
+ * On small screens the photo sits under the text.
  */
 export function Hero({ locale }: { locale: Locale }) {
   return (
-    <section className="-mt-[5rem] grid bg-[radial-gradient(52rem_30rem_at_8%_0%,var(--color-accent-soft),transparent_72%)] md:min-h-[32rem] md:grid-cols-[1.2fr_1fr]">
-      <div className="flex flex-col justify-center px-5 pb-8 pt-[7rem] md:pb-10 md:pt-[6.5rem] md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-12">
-        <h1 className="hero-in text-balance text-[clamp(2rem,3.9vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em]" style={delay(0)}>
+    <section className="relative isolate -mt-[5rem] overflow-hidden md:flex md:min-h-[clamp(34rem,calc(100svh-4.5rem),46rem)] md:items-center">
+      <div aria-hidden="true" className="absolute inset-0 -z-20 opacity-35 [mask-image:linear-gradient(to_bottom,#000_40%,transparent)]">
+        <Image src={photo} alt="" fill sizes="20vw" className="scale-110 object-cover object-[50%_35%] blur-3xl" />
+      </div>
+
+      <div className="px-5 pb-6 pt-[6.5rem] md:w-[59%] md:pb-10 md:pl-[max(2rem,calc((100vw-1120px)/2+2rem))] md:pr-4 md:pt-24">
+        <p className="hero-in text-base font-semibold sm:hidden" style={delay(0)}>{locale === 'th' ? person.nameTh : person.name}</p>
+        <h1 className="hero-in mt-2 max-w-[36rem] text-balance text-[clamp(2.125rem,3.9vw,3.5rem)] sm:mt-0 font-semibold leading-[1.1] tracking-[-0.025em]" style={delay(60)}>
           {hero.headline.lead[locale]} <span className="text-accent">{hero.headline.accent[locale]}</span>
         </h1>
-        <p className="hero-in mt-4 max-w-[30rem] text-base text-muted sm:mt-6 sm:text-lg" style={delay(120)}>{hero.sub[locale]}</p>
-        <ul className="hero-in mt-5 hidden flex-wrap gap-2 sm:flex" style={delay(180)}>
+        <p className="hero-in mt-4 max-w-[29rem] text-base md:max-lg:max-w-[20rem] text-ink/85 sm:mt-5 sm:text-lg" style={delay(120)}>{hero.sub[locale]}</p>
+        <ul className="hero-in mt-5 hidden max-w-[34rem] flex-wrap gap-2 sm:flex" style={delay(180)}>
           {hero.problems.map((p) => {
             const Icon = problemIcons[p.icon];
             return (
@@ -38,7 +47,7 @@ export function Hero({ locale }: { locale: Locale }) {
             );
           })}
         </ul>
-        <div className="hero-in mt-6 flex flex-wrap gap-3 sm:mt-8" style={delay(240)}>
+        <div className="hero-in mt-6 flex flex-wrap gap-3 sm:mt-7" style={delay(240)}>
           <Button asChild size="lg">
             <a href={`mailto:${person.email}`}><EnvelopeSimple size={20} aria-hidden="true" />{ui.email[locale]}</a>
           </Button>
@@ -48,16 +57,15 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="hero-in relative aspect-[16/9] md:aspect-auto" style={delay(180)}>
+      <div className="hero-in relative -z-10 aspect-[4/3] sm:aspect-[3/2] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[52%]" style={delay(120)}>
         <Image
-          src="/profile-hero.jpg"
+          src={photo}
           alt={hero.photoAlt[locale]}
           fill
           priority
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[50%_72%] md:object-[50%_38%] md:[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.04)_6%,rgb(0_0_0/0.16)_14%,rgb(0_0_0/0.4)_24%,rgb(0_0_0/0.72)_34%,rgb(0_0_0/0.92)_44%,#000_54%)]"
+          sizes="(min-width: 768px) 60vw, 100vw"
+          className="object-cover object-[30%_76%] [mask-image:linear-gradient(to_bottom,transparent,rgb(0_0_0/0.5)_9%,#000_20%)] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/0.06)_4%,rgb(0_0_0/0.25)_9%,rgb(0_0_0/0.6)_15%,rgb(0_0_0/0.9)_20%,#000_24%)]"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(200deg,transparent_55%,rgb(182_58_10/0.16))]" />
       </div>
     </section>
   );
