@@ -128,3 +128,27 @@ git push -u origin revert/mirror-glass   # แล้วเปิด PR และ
 ```
 
 **ย้อนเว็บจริงทันทีแบบชั่วคราว:** Vercel > Deployments > เลือกอันเก่า > Instant Rollback หลังทำแล้ว push ใหม่จะยังไม่ขึ้นเว็บจนกว่าจะกดยกเลิก rollback
+
+## 9. เทสอัตโนมัติ (end-to-end)
+
+โฟลเดอร์ `e2e/` มีสคริปต์ที่เปิดเว็บจริงในเบราว์เซอร์ คลิก เลื่อน แล้วตรวจผลให้ รันบน Chrome แบบคอม และ WebKit ขนาด iPhone (engine เดียวกับ Safari)
+
+```bash
+npx playwright install chromium webkit   # ครั้งแรกครั้งเดียว
+npm run build
+npm run test:e2e
+```
+
+เวลาเจอบัค ให้เขียนเทสที่แดงเพราะบัคนั้นก่อน แล้วค่อยแก้จนเขียว บัคเดิมจะกลับมาเงียบ ๆ ไม่ได้อีก เพราะ CI รันเทสชุดนี้ทุก PR
+
+### วงจรทำงานหนึ่งรอบ (SDLC แบบย่อ)
+
+| ขั้น | ทำอะไร | ในโปรเจกต์นี้ |
+| --- | --- | --- |
+| Requirement | ตกลงว่าต้องการอะไร | ข้อความที่สั่งงาน |
+| Design | เลือกวิธีทำ | `DESIGN.md` |
+| Implement | เขียนโค้ดใน branch แยก | `git switch -c fix/...` |
+| Test | ตรวจว่าใช้ได้และของเดิมไม่พัง | `npm run verify`, `npm run test:e2e` |
+| Review | ดูความต่างก่อนรวม | Pull Request, CI, ลิงก์ preview |
+| Deploy | เอาขึ้นเว็บจริง | merge เข้า `main` แล้ว Vercel ทำต่อ |
+| Maintain | ใช้จริง เจอบัค วนกลับไปข้อแรก | Tag, rollback |
