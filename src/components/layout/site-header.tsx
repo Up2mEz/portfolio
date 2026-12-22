@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation';
 import { List, X } from '@phosphor-icons/react/dist/ssr';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Monogram } from '@/components/brand/monogram';
-import { otherLocale, type Locale } from '@/lib/i18n';
+import { LanguageSwitch } from '@/components/layout/language-switch';
+import type { Locale } from '@/lib/i18n';
 import { person, ui } from '@/content/site';
 import { cn } from '@/lib/utils';
 
@@ -39,9 +40,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const home = `/${locale}`;
   const onHome = pathname === home;
   const active = useActiveSection(onHome);
-  const other = otherLocale(locale);
-  const switchHref = pathname.replace(/^\/(en|th)/, `/${other}`);
-  const switchLabel = other === 'th' ? 'ไทย' : 'EN';
 
   return (
     <header className="sticky top-3 z-30 mx-3 mb-3 mt-3 md:mx-6">
@@ -69,13 +67,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             );
           })}
           <span aria-hidden="true" className="mx-2 h-5 w-px bg-ink/20" />
-          <Link href={switchHref} hrefLang={other} lang={other} className="flex min-h-9 items-center rounded-full bg-white/50 px-3.5 text-sm font-medium transition-colors hover:bg-white/80 hover:text-accent">
-            {switchLabel}
-          </Link>
+          <LanguageSwitch locale={locale} className="flex min-h-9 items-center rounded-full bg-white/50 px-3.5 text-sm font-medium transition-colors hover:bg-white/80 hover:text-accent" />
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <Link href={switchHref} hrefLang={other} lang={other} className="flex min-h-11 items-center rounded-full bg-white/50 px-3.5 text-sm font-medium">{switchLabel}</Link>
+          <LanguageSwitch locale={locale} className="flex min-h-11 items-center rounded-full bg-white/50 px-3.5 text-sm font-medium" />
           <Sheet>
             <SheetTrigger className="flex size-11 items-center justify-center rounded-full bg-white/50" aria-label={ui.menu[locale]}>
               <List size={22} aria-hidden="true" />
