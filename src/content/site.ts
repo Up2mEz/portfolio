@@ -24,7 +24,7 @@ export const hero = {
     { slug: 'merchant-lending', icon: 'store', text: { en: 'Lending to small shops', th: 'ปล่อยสินเชื่อให้ร้านค้าเล็ก ๆ' } },
     { slug: 'thai-ncd-rag', icon: 'search', text: { en: 'Searching long clinical guidelines', th: 'ค้นแนวปฏิบัติทางคลินิกที่ยาวมาก' } },
   ] as { slug: string; icon: 'car' | 'store' | 'search'; text: L }[],
-  photoAlt: { en: 'Thanakrit Samoena in front of Mount Fuji', th: 'ธนกฤต เสมอหน้า หน้าภูเขาไฟฟูจิ' } as L,
+  photoAlt: { en: 'Thanakrit Samoena leaning on a lakeside fence with Mount Fuji behind', th: 'ธนกฤต เสมอหน้า ยืนพิงรั้วริมทะเลสาบ มีภูเขาไฟฟูจิอยู่ด้านหลัง' } as L,
 };
 
 export const recognition: { rank: L; event: string; note?: L; year: string }[] = [
