@@ -1,11 +1,22 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 /** Adds `is-in` to every [data-reveal] element once it scrolls into view. Pre-states live in globals.css. */
 export function RevealObserver() {
   const pathname = usePathname();
+
+  // Switching locale remounts <html>, and React drops the `js` class that the inline script added.
+  // Mark what is already on screen as shown first, so nothing blinks, then turn the pre-states back on.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.classList.contains('js')) return;
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
+    });
+    root.classList.add('js');
+  }, [pathname]);
 
   useEffect(() => {
     const io = new IntersectionObserver(
