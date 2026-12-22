@@ -13,9 +13,9 @@ export const SheetDescription = SheetPrimitive.Description;
 export function SheetContent({ className, children, ...props }: React.ComponentProps<typeof SheetPrimitive.Content>) {
   return (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay className="fixed inset-0 z-40 bg-ink/40" />
+      <SheetPrimitive.Overlay className="fixed inset-0 z-40 bg-ink/25" />
       <SheetPrimitive.Content
-        className={cn('fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 border-l border-rule bg-paper p-6', className)}
+        className={cn('glass fixed inset-y-3 right-3 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 rounded-card p-6 [--glass-blur:22px] [--tint-bottom:0.72] [--tint-top:0.82]', className)}
         {...props}
       >
         {children}

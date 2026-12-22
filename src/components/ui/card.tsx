@@ -2,10 +2,10 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const cardVariants = cva('rounded-ui border border-rule bg-surface shadow-card', {
+const cardVariants = cva('glass-card', {
   variants: {
     interactive: {
-      true: 'relative transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-ink hover:shadow-card-hover focus-within:border-ink focus-within:shadow-card-hover',
+      true: 'transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card-hover focus-within:shadow-card-hover',
       false: '',
     },
   },

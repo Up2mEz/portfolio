@@ -49,7 +49,7 @@ export function ProjectCard({ project: p, locale, wide = false, index }: Props) 
       </div>
       <div
         aria-hidden="true"
-        className={cn('flex items-center bg-gradient-to-br from-paper via-paper to-accent-soft/60 p-6 md:p-8', wide ? 'border-t border-rule md:col-span-7 md:border-l md:border-t-0' : 'order-1 border-b border-rule')}
+        className={cn('flex items-center bg-gradient-to-br from-white/20 via-white/10 to-accent-soft/70 p-6 md:p-8', wide ? 'border-t border-ink/8 md:col-span-7 md:border-l md:border-t-0' : 'order-1 border-b border-ink/8')}
       >
         <div className="w-full"><ProjectDiagram id={p.diagram} locale={locale} /></div>
       </div>

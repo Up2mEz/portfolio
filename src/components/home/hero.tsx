@@ -38,7 +38,7 @@ export function Hero({ locale }: { locale: Locale }) {
               <li key={p.slug}>
                 <Link
                   href={`/${locale}/work/${p.slug}`}
-                  className="flex min-h-11 items-center gap-2 rounded-ui border border-rule bg-surface px-3 text-sm transition-colors hover:border-ink"
+                  className="flex min-h-11 items-center gap-2 glass glass-press rounded-full px-4 text-sm hover:text-accent"
                 >
                   <Icon size={18} className="shrink-0 text-accent" aria-hidden="true" />
                   {p.text[locale]}
