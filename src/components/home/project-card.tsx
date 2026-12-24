@@ -1,16 +1,16 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Car, ChartLineUp, Cpu, Gauge, MagnifyingGlass, Storefront } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight, Car, ChartLineUp, Cpu, Gauge, MagnifyingGlass, Storefront, Waves } from '@phosphor-icons/react/dist/ssr';
 import { TechLogo } from '@/components/brand/tech-logo';
-import { ProjectDiagram } from '@/components/diagrams/project-diagram';
 import { MetricValue } from '@/components/home/metric-value';
+import { ProjectMedia } from '@/components/home/project-media';
 import { Card } from '@/components/ui/card';
 import { ui } from '@/content/site';
 import type { Project, ProjectIcon } from '@/content/types';
 import type { Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
-const icons: Record<ProjectIcon, typeof Gauge> = { search: MagnifyingGlass, store: Storefront, gauge: Gauge, car: Car, chip: Cpu, chart: ChartLineUp };
+const icons: Record<ProjectIcon, typeof Gauge> = { search: MagnifyingGlass, store: Storefront, gauge: Gauge, car: Car, chip: Cpu, chart: ChartLineUp, waves: Waves };
 
 type Props = { project: Project; locale: Locale; wide?: boolean; index: number };
 
@@ -51,7 +51,7 @@ export function ProjectCard({ project: p, locale, wide = false, index }: Props) 
         aria-hidden="true"
         className={cn('flex items-center bg-gradient-to-br from-white/20 via-white/10 to-accent-soft/70 p-6 md:p-8', wide ? 'border-t border-ink/8 md:col-span-7 md:border-l md:border-t-0' : 'order-1 border-b border-ink/8')}
       >
-        <div className="w-full"><ProjectDiagram id={p.diagram} locale={locale} /></div>
+        <div className="w-full"><ProjectMedia project={p} locale={locale} wide={wide} /></div>
       </div>
     </Card>
   );

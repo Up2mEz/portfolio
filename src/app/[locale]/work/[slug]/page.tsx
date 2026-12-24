@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
-import Image from 'next/image';
 import { TechLogo } from '@/components/brand/tech-logo';
 import { CaseList } from '@/components/case-study/case-list';
 import { CaseSection } from '@/components/case-study/case-section';
+import { ProjectGallery } from '@/components/case-study/project-gallery';
 import { ProjectDiagram } from '@/components/diagrams/project-diagram';
 import { RecallChart } from '@/components/diagrams/recall-chart';
 import { MetricValue } from '@/components/home/metric-value';
@@ -32,6 +32,9 @@ export default async function CaseStudy({ params }: Props) {
   const p = getProject(slug);
   if (!isLocale(locale) || !p) notFound();
   const next = nextProject(p.slug);
+  const diagram = p.diagram ? (
+    <div data-reveal className="glass-card p-6 md:p-10" aria-hidden="true"><ProjectDiagram id={p.diagram} locale={locale} /></div>
+  ) : null;
 
   return (
     <article className={cn(containerClass, 'py-12 md:py-16')}>
@@ -51,9 +54,9 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
 
-      <div data-reveal className="glass-card p-6 md:p-10" aria-hidden="true">
-        <ProjectDiagram id={p.diagram} locale={locale} />
-      </div>
+      {p.images?.length ? (
+        <section data-reveal aria-label={ui.sections.figures[locale]}><ProjectGallery images={p.images} locale={locale} /></section>
+      ) : diagram}
 
       <div className="mt-12 grid gap-10">
         <CaseSection title={ui.sections.context[locale]}><p className="max-w-[65ch]">{p.context[locale]}</p></CaseSection>
@@ -64,6 +67,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
 
         <CaseSection title={ui.sections.decisions[locale]}>
+          {p.images?.length && diagram ? <div className="mb-8">{diagram}</div> : null}
           <ol className="grid gap-8 md:max-w-[46rem]">
             {p.decisions.map((d) => (
               <li key={d.title.en}>
@@ -78,19 +82,6 @@ export default async function CaseStudy({ params }: Props) {
           <p className="max-w-[65ch]">{p.result[locale]}</p>
           {p.chart === 'recall' ? <div className="mt-8 max-w-[40rem]"><RecallChart locale={locale} /></div> : null}
         </CaseSection>
-
-        {p.images?.length ? (
-          <CaseSection title={ui.sections.figures[locale]}>
-            <div className="grid gap-6">
-              {p.images.map((img) => (
-                <figure key={img.src}>
-                  <Image src={img.src} alt={img.alt[locale]} width={img.width} height={img.height} sizes="(min-width: 1152px) 1056px, 92vw" className="w-full rounded-ui border border-rule" />
-                  <figcaption className="mt-2 text-sm text-muted">{img.caption[locale]}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </CaseSection>
-        ) : null}
 
         <CaseSection title={ui.sections.limits[locale]}><p className="max-w-[65ch]">{p.limits[locale]}</p></CaseSection>
 

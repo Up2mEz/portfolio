@@ -60,6 +60,32 @@ export const projects: Project[] = [
       th: 'บนคำถามทดสอบที่ตอบได้ 52 ข้อ Recall@5 ของ dense เท่ากับ 80.8% ของ hybrid 88.5% และของ hybrid พร้อม reranker 91.3% ทั้ง dense และ hybrid ใช้ parent-child chunk อยู่แล้ว ผลที่เพิ่มจึงมาจากการเพิ่ม keyword search',
     },
     chart: 'recall',
+    images: [
+      {
+        src: '/projects/ncd-answer.jpg',
+        width: 1150,
+        height: 782,
+        cover: true,
+        span: 'half',
+        alt: { en: 'A Thai answer about blood pressure targets in three bullets, each tagged with the source page', th: 'คำตอบเรื่องค่าความดันเป้าหมายสามข้อ แต่ละข้อมีป้ายเลขหน้าของเอกสารต้นทาง' },
+        caption: { en: 'The demo in use. Each point in the answer carries the page it came from.', th: 'หน้าเดโม แต่ละข้อในคำตอบมีเลขหน้าของเอกสารที่ใช้ตอบ' },
+      },
+      {
+        src: '/projects/ncd-refuse.jpg',
+        width: 930,
+        height: 417,
+        span: 'half',
+        alt: { en: 'The demo refuses a message that asks it to ignore its instructions', th: 'หน้าเดโมปฏิเสธข้อความที่สั่งให้ละเลยคำสั่งเดิม' },
+        caption: { en: 'A prompt injection is refused before it reaches the model.', th: 'คำสั่งแฝงถูกปฏิเสธก่อนส่งถึงโมเดล' },
+      },
+      {
+        src: '/projects/ncd-path.jpg',
+        width: 962,
+        height: 208,
+        alt: { en: 'Five steps from checking the question to checking the answer, all passed', th: 'เส้นทางห้าขั้น ตั้งแต่ตรวจคำถามจนถึงตรวจคำตอบ ผ่านทุกขั้น' },
+        caption: { en: 'The path of one answer: check the question, retrieve, answer, check each point, check the answer.', th: 'เส้นทางของหนึ่งคำตอบ: ตรวจคำถาม ค้นหลักฐาน ตอบ ตรวจทีละข้อ และตรวจคำตอบ' },
+      },
+    ],
     limits: {
       en: 'The test set is small. Recall@5 only says whether the right passage was retrieved, not whether the answer was right, and an LLM judged the answers. Chunk sizes were picked on pilot data, so the test set does not show parent-child chunks beating fixed-size ones. There is no clinical validation and the system is not meant for patient care. All figures come from the team repository.',
       th: 'ชุดทดสอบมีขนาดเล็ก Recall@5 บอกแค่ว่าดึงย่อหน้าที่ถูกต้องมาได้หรือไม่ ไม่ได้บอกว่าคำตอบถูก และคำตอบถูกตัดสินโดย LLM ขนาด chunk เลือกจากข้อมูลนำร่อง ชุดทดสอบจึงไม่ได้แสดงว่า parent-child ชนะ fixed-size ไม่มีการตรวจสอบทางคลินิกและระบบไม่ได้ไว้ใช้กับผู้ป่วยจริง ตัวเลขทั้งหมดมาจาก repository ของทีม',
@@ -114,6 +140,34 @@ export const projects: Project[] = [
       en: 'The team reached the Top 24 finalist round and had a working demo. I have no measured business or model results to report.',
       th: 'ทีมเข้ารอบ 24 ทีมสุดท้ายและมีเดโมที่ใช้งานได้ ผมยังไม่มีผลลัพธ์เชิงตัวเลขทางธุรกิจหรือโมเดลที่จะรายงาน',
     },
+    images: [
+      {
+        src: '/projects/lending-home.jpg',
+        width: 708,
+        height: 1042,
+        cover: true,
+        span: 'third',
+        alt: { en: 'App home for a merchant with sales waiting to settle and buttons to receive or pay by QR', th: 'หน้าแรกของร้านค้า แสดงยอดขายที่รอโอน และปุ่มรับเงินกับสแกนจ่าย' },
+        caption: { en: 'Merchant home. QR sales settle once a day.', th: 'หน้าแรกของร้านค้า ยอดขาย QR ตัดรอบวันละครั้ง' },
+      },
+      {
+        src: '/projects/lending-onboarding.jpg',
+        width: 708,
+        height: 1042,
+        span: 'third',
+        alt: { en: 'Account steps for phone number, personal details and identity check', th: 'ขั้นตอนเปิดบัญชี: เบอร์โทรศัพท์ ข้อมูลส่วนตัว และยืนยันตัวตน' },
+        caption: { en: 'Identity steps before a loan request.', th: 'ยืนยันตัวตนทีละขั้นก่อนยื่นคำขอ' },
+      },
+      {
+        src: '/projects/lending-requests.jpg',
+        width: 708,
+        height: 1042,
+        cover: true,
+        span: 'third',
+        alt: { en: 'Loan request list with one request approved by staff', th: 'รายการคำขอสินเชื่อ มีหนึ่งคำขอที่เจ้าหน้าที่อนุมัติแล้ว' },
+        caption: { en: 'Loan requests. Staff give the final decision on each one.', th: 'คำขอสินเชื่อ เจ้าหน้าที่เป็นผู้ตัดสินผลทุกคำขอ' },
+      },
+    ],
     limits: {
       en: 'This is a prototype on synthetic data. It has had no production use, no real money and no live model acceptance, and the LangGraph workflow is a prototype too.',
       th: 'เป็นต้นแบบที่ใช้ข้อมูลสังเคราะห์ ไม่เคยใช้งานจริง ไม่มีเงินจริง และไม่ผ่านการยอมรับโมเดลในการใช้งานจริง workflow LangGraph ก็เป็นเพียงต้นแบบ',
@@ -123,6 +177,229 @@ export const projects: Project[] = [
       en: 'The source repository is private, so there is no code link.',
       th: 'repository ของโปรเจกต์เป็น private จึงไม่มีลิงก์โค้ด',
     },
+  },
+  {
+    slug: 'flood-readiness',
+    visible: true,
+    evidence: 'E011',
+    title: 'Flood Readiness Copilot',
+    year: '2026',
+    icon: 'waves',
+    kind: { en: 'Solo prototype, Codex Meetup Bangkok', th: 'ต้นแบบที่ทำคนเดียว Codex Meetup Bangkok' },
+    role: {
+      en: 'A web prototype for testing a district’s flood plan before the water comes. I built it alone.',
+      th: 'เว็บต้นแบบสำหรับลองแผนรับมือน้ำท่วมของอำเภอก่อนเกิดเหตุ ผมทำคนเดียว',
+    },
+    context: {
+      en: 'A plan can list enough boats and still fail, because boats also need qualified operators, fuel and a place to launch. The prototype checks what a district can really send out when something goes wrong.',
+      th: 'แผนอาจมีเรือครบตามบัญชีแต่ใช้จริงไม่ได้ เพราะเรือต้องมีคนขับที่ผ่านเกณฑ์ เชื้อเพลิง และจุดลงเรือด้วย ต้นแบบนี้ช่วยดูว่าเมื่อเกิดเหตุ อำเภอส่งทีมออกไปได้จริงกี่ทีม',
+    },
+    metric: { kind: 'text', text: '2nd place' },
+    metricLabel: { en: 'Codex Meetup Bangkok 2026, community vote among 10 teams', th: 'Codex Meetup Bangkok ปี 2026 จากคะแนนโหวต 10 ทีม' },
+    mine: [
+      { en: 'The whole prototype: the idea, the interface and the capacity rules.', th: 'ทำทั้งต้นแบบ ตั้งแต่แนวคิด หน้าจอ ไปจนถึงกฎคำนวณกำลังที่มี' },
+      { en: 'Eight scenarios to test the plan against, such as the main bridge closing or a shelter being cut off.', th: 'สถานการณ์ให้ลองแปดแบบ เช่น สะพานหลักใช้ไม่ได้ หรือเข้าถึงศูนย์พักพิงไม่ได้' },
+    ],
+    team: [],
+    decisions: [
+      {
+        title: { en: 'Count teams by the scarcest part', th: 'นับทีมจากสิ่งที่ขาดที่สุด' },
+        body: {
+          en: 'In the bridge scenario the district has 8 boats but 5 qualified operators, so the prototype counts 5 teams. The scenario needs 6, which leaves a gap of 1.',
+          th: 'ในสถานการณ์สะพานขาด อำเภอมีเรือ 8 ลำแต่มีคนขับที่ผ่านเกณฑ์ 5 คน ระบบจึงนับเป็น 5 ทีม สถานการณ์นี้ต้องใช้ 6 ทีม จึงขาดอีก 1 ทีม',
+        },
+      },
+      {
+        title: { en: 'Unconfirmed help does not count', th: 'ความช่วยเหลือที่ยังไม่ยืนยัน ไม่นับ' },
+        body: {
+          en: 'Teams from outside the district stay in a separate column until someone confirms them.',
+          th: 'ทีมจากนอกอำเภอแยกไว้อีกช่องหนึ่ง จนกว่าจะมีคนยืนยันว่ามาได้',
+        },
+      },
+    ],
+    result: {
+      en: 'It came 2nd among 10 teams, ranked by community vote. It has not been tested with a real district.',
+      th: 'ได้อันดับ 2 จาก 10 ทีมด้วยคะแนนโหวต ยังไม่เคยทดลองกับอำเภอจริง',
+    },
+    images: [
+      {
+        src: '/projects/flood-stress-test.jpg',
+        width: 1600,
+        height: 810,
+        cover: '/projects/flood-card.jpg',
+        alt: { en: 'Stress test for a bridge failure: 6 teams required, 8 boats ready, 5 qualified operators, a gap of 1', th: 'หน้าทดสอบสถานการณ์สะพานขาด ต้องใช้ 6 ทีม เรือพร้อม 8 ลำ คนขับที่ผ่านเกณฑ์ 5 คน ขาด 1 ทีม' },
+        caption: { en: 'Testing the plan against a bridge failure. All data is made up for the demo.', th: 'ลองแผนกับสถานการณ์สะพานขาด ข้อมูลทั้งหมดสมมติขึ้นเพื่อเดโม' },
+      },
+      {
+        src: '/projects/flood-resources.jpg',
+        width: 1600,
+        height: 950,
+        alt: { en: 'Resource list with local, confirmed and potential teams counted separately', th: 'รายการทรัพยากร แยกนับทีมในพื้นที่ ทีมที่ยืนยันแล้ว และทีมที่อาจมาช่วย' },
+        caption: { en: 'Outside help is listed, and counted only after it is confirmed. The organizations are fictional.', th: 'ความช่วยเหลือจากภายนอกจะถูกนับเมื่อยืนยันแล้วเท่านั้น ชื่อหน่วยงานเป็นชื่อสมมติ' },
+      },
+    ],
+    limits: {
+      en: 'All data is fictional. Results come from rules written in the code, and the advice text in the demo was written in advance. The prototype does not call an AI model.',
+      th: 'ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ผลคำนวณมาจากกฎในโค้ด ส่วนข้อความคำแนะนำในเดโมเขียนไว้ล่วงหน้า ต้นแบบนี้ไม่ได้เรียกใช้โมเดล AI',
+    },
+    tools: ['React', 'TypeScript'],
+  },
+  {
+    slug: 'parking-guidance',
+    visible: true,
+    evidence: 'E009',
+    title: 'Car Parking Guidance',
+    year: '2024',
+    icon: 'car',
+    kind: { en: 'Team project, computer vision', th: 'โปรเจกต์ทีม computer vision' },
+    role: {
+      en: 'Finds free and occupied spaces in an outdoor lot from a camera above, with a FastAPI backend and a Streamlit dashboard.',
+      th: 'หาช่องจอดว่างและไม่ว่างในลานจอดกลางแจ้งจากกล้องมุมสูง พร้อม backend FastAPI และ dashboard Streamlit',
+    },
+    context: {
+      en: 'A course project by team VisionCraft. Drivers lose time circling for a space, and in-ground sensors are expensive. The team used a few ordinary cameras and a computer instead, and tested on an outdoor lot beside the faculty building.',
+      th: 'โปรเจกต์วิชาของทีม VisionCraft คนขับเสียเวลาวนหาที่จอด และเซนเซอร์ฝังพื้นมีต้นทุนสูง ทีมจึงใช้กล้องธรรมดาไม่กี่ตัวกับคอมพิวเตอร์แทน และทดสอบที่ลานจอดกลางแจ้งข้างตึกคณะ',
+    },
+    metric: { kind: 'range', from: 91.7, to: 94.2, unit: '%', decimals: 1 },
+    metricLabel: { en: 'Recall on occupied spaces, before and after preprocessing (team’s manual test)', th: 'Recall ของช่องที่มีรถ ก่อนและหลังทำ preprocessing (การทดสอบด้วยมือของทีม)' },
+    diagram: 'parking',
+    mine: [
+      { en: 'I built the whole system. Occupancy detection uses YOLOv8, OpenCV and PyTorch.', th: 'ผมทำทั้งระบบ ส่วนตรวจจับการจอดใช้ YOLOv8, OpenCV และ PyTorch' },
+      { en: 'FastAPI backend and a Streamlit dashboard for monitoring.', th: 'backend FastAPI และ dashboard Streamlit สำหรับติดตามสถานะ' },
+      { en: 'Image and post-processing steps to keep each space’s status stable.', th: 'ขั้นตอนปรับภาพและประมวลผลหลังตรวจจับ เพื่อให้สถานะของแต่ละช่องนิ่ง' },
+    ],
+    team: [
+      { en: 'A course project presented as a team of three, VisionCraft.', th: 'เป็นโปรเจกต์วิชาที่นำเสนอในนามทีม VisionCraft สามคน' },
+    ],
+    decisions: [
+      {
+        title: { en: 'Clean the image before detecting', th: 'ปรับภาพก่อนตรวจจับ' },
+        body: {
+          en: 'Each frame goes through white balance, contrast equalization (CLAHE), gamma 1.2, brightness smoothing and light sharpening. Dark and bright frames then look alike to the detector.',
+          th: 'ทุกเฟรมผ่านการปรับ white balance, ปรับ contrast (CLAHE), gamma 1.2, ทำความสว่างให้เรียบ และเพิ่มความคมเล็กน้อย เพื่อให้ detector เห็นเฟรมมืดกับสว่างใกล้เคียงกัน',
+        },
+      },
+      {
+        title: { en: 'Two rules decide “occupied”', th: 'สองกฎตัดสินว่า "มีรถ"' },
+        body: {
+          en: 'A space is occupied if a car’s center sits inside its polygon, or if the car covers more than about a quarter of it. A higher threshold cuts false alarms but misses more cars. A car that covers two spaces is flagged as badly parked.',
+          th: 'ช่องจอดนับว่ามีรถเมื่อจุดกึ่งกลางรถอยู่ในพื้นที่ช่อง หรือรถทับช่องเกินประมาณหนึ่งในสี่ ถ้าตั้ง threshold สูงจะแจ้งผิดน้อยลงแต่พลาดรถมากขึ้น รถที่คร่อมสองช่องจะถูกติดธงว่าจอดไม่เรียบร้อย',
+        },
+      },
+      {
+        title: { en: 'Hold, then require agreement', th: 'ค้างสถานะ แล้วรอให้ผลตรงกัน' },
+        body: {
+          en: 'If a car vanishes for a frame or two, the space stays occupied for 0.8 seconds. The status only changes after a 7-frame window agrees: 5 frames to occupied, 2 to free.',
+          th: 'ถ้ารถหายไปหนึ่งหรือสองเฟรม ช่องยังนับว่ามีรถต่ออีก 0.8 วินาที สถานะเปลี่ยนเมื่อหน้าต่าง 7 เฟรมให้ผลตรงกัน คือ 5 เฟรมเพื่อเปลี่ยนเป็นมีรถ และ 2 เฟรมเพื่อเปลี่ยนเป็นว่าง',
+        },
+      },
+      {
+        title: { en: 'Draw the spaces by hand', th: 'วาดช่องจอดด้วยมือ' },
+        body: {
+          en: 'A small tool lets you click the corners of each space on a video frame and saves them as JSON, so the same code works on a new camera view.',
+          th: 'เครื่องมือเล็ก ๆ ให้คลิกมุมของแต่ละช่องบนเฟรมวิดีโอแล้วบันทึกเป็น JSON โค้ดชุดเดียวกันจึงใช้กับมุมกล้องใหม่ได้',
+        },
+      },
+    ],
+    result: {
+      en: 'In the team’s manual test, preprocessing raised accuracy from 93.9% to 95.4% and recall from 91.7% to 94.2%. Missed cars fell from 1,235 to 866, and precision stayed at about 98%. The dashboard shows free and occupied spaces and how long each car has been parked.',
+      th: 'ในการทดสอบด้วยมือของทีม preprocessing ทำให้ accuracy เพิ่มจาก 93.9% เป็น 95.4% และ recall เพิ่มจาก 91.7% เป็น 94.2% จำนวนรถที่พลาดลดจาก 1,235 เหลือ 866 ส่วน precision คงที่ราว 98% dashboard แสดงช่องว่างและไม่ว่าง กับเวลาที่รถแต่ละคันจอดอยู่',
+    },
+    images: [
+      {
+        src: '/projects/parking-detection.jpg',
+        width: 1026,
+        height: 575,
+        cover: true,
+        alt: { en: 'Overhead view of an outdoor parking lot with detected cars boxed in blue and spaces outlined in red or green', th: 'ภาพมุมสูงของลานจอดกลางแจ้ง รถที่ตรวจจับได้มีกรอบสีฟ้า ช่องจอดมีเส้นสีแดงหรือเขียว' },
+        caption: { en: 'Detection on the test lot. Red spaces are occupied, green are free.', th: 'ผลตรวจจับบนลานทดสอบ ช่องสีแดงมีรถ ช่องสีเขียวว่าง' },
+      },
+      {
+        src: '/projects/parking-dashboard.jpg',
+        width: 1140,
+        height: 555,
+        alt: { en: 'Streamlit dashboard listing 15 spaces, 8 occupied and 7 free, with a card for each space', th: 'dashboard Streamlit แสดง 15 ช่อง มีรถ 8 ช่อง ว่าง 7 ช่อง พร้อมการ์ดของแต่ละช่อง' },
+        caption: { en: 'The Streamlit dashboard, with a card and a parked-time counter per space.', th: 'dashboard Streamlit มีการ์ดและตัวนับเวลาจอดของแต่ละช่อง' },
+      },
+    ],
+    limits: {
+      en: 'The test was one outdoor lot, filmed from above. The slides do not say how the test labels were made. Polygon spaces are sensitive to camera angle, shadow and light, and the setup suits a prototype rather than a large lot with many cameras. The slides list pixel-wise masks and edge inference as next steps.',
+      th: 'ทดสอบที่ลานจอดกลางแจ้งหนึ่งแห่ง ถ่ายจากมุมสูง สไลด์ไม่ได้ระบุว่าสร้างป้ายกำกับสำหรับทดสอบอย่างไร ช่องแบบ polygon ไวต่อมุมกล้อง เงา และแสง และระบบนี้เหมาะกับต้นแบบ ไม่ใช่ลานจอดใหญ่ที่มีกล้องจำนวนมาก สไลด์ระบุ pixel-wise mask และ edge inference เป็นขั้นต่อไป',
+    },
+    tools: ['YOLO', 'OpenCV', 'PyTorch', 'FastAPI', 'Streamlit'],
+    link: { href: 'https://github.com/Up2mEz/ComVision', label: { en: 'Code on GitHub', th: 'โค้ดบน GitHub' } },
+  },
+  {
+    slug: 'edge-ai-vehicles',
+    visible: true,
+    evidence: 'E007',
+    title: 'Edge-AI Vehicle Detection',
+    year: '2026',
+    icon: 'chip',
+    kind: { en: 'Team hackathon, computer vision', th: 'แฮกกาธอนแบบทีม computer vision' },
+    role: {
+      en: 'I built the vehicle detector and the brand classifier for CCTV running on Jetson Nano boards.',
+      th: 'ผมทำโมเดลหารถและโมเดลแยกยี่ห้อ สำหรับกล้อง CCTV ที่ประมวลผลบน Jetson Nano',
+    },
+    context: {
+      en: 'Ten CCTV cameras, two Jetson Nano boards and 68 hours. The system had to report each vehicle’s type, brand, color and direction, with all processing on the boards.',
+      th: 'กล้อง CCTV 10 ตัว บอร์ด Jetson Nano 2 ตัว และเวลา 68 ชั่วโมง ระบบต้องบอกประเภท ยี่ห้อ สี และทิศทางของรถแต่ละคัน โดยประมวลผลบนบอร์ดเอง',
+    },
+    metric: { kind: 'text', text: '3rd place' },
+    metricLabel: { en: 'Edge-AI for Intelligent Transport Systems Hackathon, 2026', th: 'Edge-AI for Intelligent Transport Systems Hackathon ปี 2026' },
+    diagram: 'distill',
+    mine: [
+      { en: 'The YOLO26n vehicle detector, trained with knowledge distillation from YOLO26x.', th: 'โมเดลหารถ YOLO26n และการใช้ YOLO26x สอนด้วย knowledge distillation' },
+      { en: 'The brand classifier. MobileNet was the final model.', th: 'โมเดลแยกยี่ห้อรถ ตัวสุดท้ายที่ใช้คือ MobileNet' },
+    ],
+    team: [
+      { en: 'Team Pangpuriye collected 10,447 vehicle images across 35 brands. An LLM drafted the labels and people checked them.', th: 'ทีม Pangpuriye เก็บภาพรถ 10,447 ภาพ 35 ยี่ห้อ ให้ LLM ช่วยติดป้าย แล้วใช้คนตรวจซ้ำ' },
+      { en: 'The team also wrote the color rules and tuned the pipeline for the board with frame skipping, TensorRT and GStreamer.', th: 'ทีมทำกฎแยกสี และปรับ pipeline ให้เบาลงด้วยการข้ามเฟรม TensorRT และ GStreamer' },
+    ],
+    decisions: [
+      {
+        title: { en: 'Pick the detector by measuring on the board', th: 'เลือก detector จากการวัดบนบอร์ดจริง' },
+        body: {
+          en: 'Five nano-size YOLO models ran on the Jetson Nano. YOLO26n was the fastest at 7.26 FPS, and the slowest, YOLO12n, reached 6.00.',
+          th: 'ลองรัน YOLO รุ่นเล็กห้ารุ่นบน Jetson Nano YOLO26n เร็วที่สุดที่ 7.26 FPS ส่วน YOLO12n ช้าที่สุดที่ 6.00 FPS',
+        },
+      },
+      {
+        title: { en: 'Teach a small model with a large one', th: 'ให้โมเดลใหญ่สอนโมเดลเล็ก' },
+        body: {
+          en: 'The small YOLO26n learned from the outputs of the larger YOLO26x. It keeps its own size, so the board has no extra work.',
+          th: 'YOLO26n เรียนจากผลลัพธ์ของ YOLO26x ที่ใหญ่กว่า โมเดลเล็กยังมีขนาดเท่าเดิม บอร์ดจึงไม่ต้องทำงานเพิ่ม',
+        },
+      },
+    ],
+    result: {
+      en: 'The team placed 3rd. On the same test clip, the original YOLO26n counted 1 vehicle and the distilled one counted 6.',
+      th: 'ทีมได้อันดับ 3 ในคลิปทดสอบเดียวกัน YOLO26n ตัวเดิมนับรถได้ 1 คัน ตัวที่ผ่าน distillation นับได้ 6 คัน',
+    },
+    images: [
+      {
+        src: '/projects/edge-gate.jpg',
+        width: 520,
+        height: 324,
+        span: 'half',
+        alt: { en: 'A dark red car at a gate, boxed and labeled car 0.99', th: 'รถสีแดงเข้มที่ทางเข้า มีกรอบและป้าย car 0.99' },
+        caption: { en: 'YOLO26n on a CCTV frame. License plates are blurred.', th: 'ผลของ YOLO26n จากภาพกล้อง CCTV เบลอป้ายทะเบียนแล้ว' },
+      },
+      {
+        src: '/projects/edge-side.jpg',
+        width: 622,
+        height: 388,
+        cover: true,
+        span: 'half',
+        alt: { en: 'A gray sedan seen from the side, boxed and labeled car 0.96', th: 'รถเก๋งสีเทาด้านข้าง มีกรอบและป้าย car 0.96' },
+        caption: { en: 'A second camera angle.', th: 'มุมกล้องอีกตัว' },
+      },
+    ],
+    limits: {
+      en: 'The count of 1 against 6 comes from a single clip, so it does not measure overall accuracy. I have no saved accuracy figure for the brand classifier. The numbers come from the team’s slides, and there is no public repository.',
+      th: 'ผล 1 เทียบ 6 คันมาจากคลิปเดียว จึงใช้บอกความแม่นยำโดยรวมไม่ได้ ผมไม่มีค่า accuracy ของโมเดลแยกยี่ห้อเก็บไว้ ตัวเลขทั้งหมดมาจากสไลด์ของทีม และยังไม่มี repository สาธารณะ',
+    },
+    tools: ['YOLO', 'PyTorch', 'MobileNet', 'TensorRT', 'NVIDIA Jetson Nano'],
   },
   {
     slug: 'mango-llm-serving',
@@ -177,134 +454,6 @@ export const projects: Project[] = [
     },
     tools: ['vLLM', 'INT8 W8A8', 'Speculative decoding', 'NVIDIA A100'],
     link: { href: 'https://github.com/Up2mEz/Mango-Optimization', label: { en: 'Team repository on GitHub', th: 'Repository ของทีมบน GitHub' } },
-  },
-  {
-    slug: 'parking-guidance',
-    visible: true,
-    evidence: 'E009',
-    title: 'Car Parking Guidance',
-    year: '2024',
-    icon: 'car',
-    kind: { en: 'Team project, computer vision', th: 'โปรเจกต์ทีม computer vision' },
-    role: {
-      en: 'Finds free and occupied spaces in an outdoor lot from a camera above, with a FastAPI backend and a Streamlit dashboard.',
-      th: 'หาช่องจอดว่างและไม่ว่างในลานจอดกลางแจ้งจากกล้องมุมสูง พร้อม backend FastAPI และ dashboard Streamlit',
-    },
-    context: {
-      en: 'A course project by team VisionCraft. Drivers lose time circling for a space, and in-ground sensors are expensive. The team used a few ordinary cameras and a computer instead, and tested on an outdoor lot beside the faculty building.',
-      th: 'โปรเจกต์วิชาของทีม VisionCraft คนขับเสียเวลาวนหาที่จอด และเซนเซอร์ฝังพื้นมีต้นทุนสูง ทีมจึงใช้กล้องธรรมดาไม่กี่ตัวกับคอมพิวเตอร์แทน และทดสอบที่ลานจอดกลางแจ้งข้างตึกคณะ',
-    },
-    metric: { kind: 'range', from: 91.7, to: 94.2, unit: '%', decimals: 1 },
-    metricLabel: { en: 'Recall on occupied spaces, before and after preprocessing (team’s manual test)', th: 'Recall ของช่องที่มีรถ ก่อนและหลังทำ preprocessing (การทดสอบด้วยมือของทีม)' },
-    diagram: 'parking',
-    mine: [
-      { en: 'Occupancy detection with YOLOv8, OpenCV and PyTorch.', th: 'ตรวจจับการจอดด้วย YOLOv8, OpenCV และ PyTorch' },
-      { en: 'FastAPI backend and a Streamlit dashboard for monitoring.', th: 'backend FastAPI และ dashboard Streamlit สำหรับติดตามสถานะ' },
-      { en: 'Image and post-processing steps to keep each space’s status stable.', th: 'ขั้นตอนปรับภาพและประมวลผลหลังตรวจจับ เพื่อให้สถานะของแต่ละช่องนิ่ง' },
-    ],
-    team: [
-      { en: 'Built with two classmates. The team’s slides do not split the work by person.', th: 'ทำร่วมกับเพื่อนสองคน สไลด์ของทีมไม่ได้แบ่งงานรายบุคคล' },
-    ],
-    decisions: [
-      {
-        title: { en: 'Clean the image before detecting', th: 'ปรับภาพก่อนตรวจจับ' },
-        body: {
-          en: 'Each frame goes through white balance, contrast equalization (CLAHE), gamma 1.2, brightness smoothing and light sharpening. Dark and bright frames then look alike to the detector.',
-          th: 'ทุกเฟรมผ่านการปรับ white balance, ปรับ contrast (CLAHE), gamma 1.2, ทำความสว่างให้เรียบ และเพิ่มความคมเล็กน้อย เพื่อให้ detector เห็นเฟรมมืดกับสว่างใกล้เคียงกัน',
-        },
-      },
-      {
-        title: { en: 'Two rules decide “occupied”', th: 'สองกฎตัดสินว่า "มีรถ"' },
-        body: {
-          en: 'A space is occupied if a car’s center sits inside its polygon, or if the car covers more than about a quarter of it. A higher threshold cuts false alarms but misses more cars. A car that covers two spaces is flagged as badly parked.',
-          th: 'ช่องจอดนับว่ามีรถเมื่อจุดกึ่งกลางรถอยู่ในพื้นที่ช่อง หรือรถทับช่องเกินประมาณหนึ่งในสี่ ถ้าตั้ง threshold สูงจะแจ้งผิดน้อยลงแต่พลาดรถมากขึ้น รถที่คร่อมสองช่องจะถูกติดธงว่าจอดไม่เรียบร้อย',
-        },
-      },
-      {
-        title: { en: 'Hold, then require agreement', th: 'ค้างสถานะ แล้วรอให้ผลตรงกัน' },
-        body: {
-          en: 'If a car vanishes for a frame or two, the space stays occupied for 0.8 seconds. The status only changes after a 7-frame window agrees: 5 frames to occupied, 2 to free.',
-          th: 'ถ้ารถหายไปหนึ่งหรือสองเฟรม ช่องยังนับว่ามีรถต่ออีก 0.8 วินาที สถานะเปลี่ยนเมื่อหน้าต่าง 7 เฟรมให้ผลตรงกัน คือ 5 เฟรมเพื่อเปลี่ยนเป็นมีรถ และ 2 เฟรมเพื่อเปลี่ยนเป็นว่าง',
-        },
-      },
-      {
-        title: { en: 'Draw the spaces by hand', th: 'วาดช่องจอดด้วยมือ' },
-        body: {
-          en: 'A small tool lets you click the corners of each space on a video frame and saves them as JSON, so the same code works on a new camera view.',
-          th: 'เครื่องมือเล็ก ๆ ให้คลิกมุมของแต่ละช่องบนเฟรมวิดีโอแล้วบันทึกเป็น JSON โค้ดชุดเดียวกันจึงใช้กับมุมกล้องใหม่ได้',
-        },
-      },
-    ],
-    result: {
-      en: 'In the team’s manual test, preprocessing raised accuracy from 93.9% to 95.4% and recall from 91.7% to 94.2%. Missed cars fell from 1,235 to 866, and precision stayed at about 98%. The dashboard shows free and occupied spaces and how long each car has been parked.',
-      th: 'ในการทดสอบด้วยมือของทีม preprocessing ทำให้ accuracy เพิ่มจาก 93.9% เป็น 95.4% และ recall เพิ่มจาก 91.7% เป็น 94.2% จำนวนรถที่พลาดลดจาก 1,235 เหลือ 866 ส่วน precision คงที่ราว 98% dashboard แสดงช่องว่างและไม่ว่าง กับเวลาที่รถแต่ละคันจอดอยู่',
-    },
-    images: [
-      {
-        src: '/projects/parking-detection.jpg',
-        width: 1026,
-        height: 575,
-        alt: { en: 'Overhead view of an outdoor parking lot with detected cars boxed in blue and spaces outlined in red or green', th: 'ภาพมุมสูงของลานจอดกลางแจ้ง รถที่ตรวจจับได้มีกรอบสีฟ้า ช่องจอดมีเส้นสีแดงหรือเขียว' },
-        caption: { en: 'Detection on the test lot. Red spaces are occupied, green are free.', th: 'ผลตรวจจับบนลานทดสอบ ช่องสีแดงมีรถ ช่องสีเขียวว่าง' },
-      },
-      {
-        src: '/projects/parking-dashboard.jpg',
-        width: 1140,
-        height: 555,
-        alt: { en: 'Streamlit dashboard listing 15 spaces, 8 occupied and 7 free, with a card for each space', th: 'dashboard Streamlit แสดง 15 ช่อง มีรถ 8 ช่อง ว่าง 7 ช่อง พร้อมการ์ดของแต่ละช่อง' },
-        caption: { en: 'The Streamlit dashboard, with a card and a parked-time counter per space.', th: 'dashboard Streamlit มีการ์ดและตัวนับเวลาจอดของแต่ละช่อง' },
-      },
-    ],
-    limits: {
-      en: 'The test was one outdoor lot, filmed from above. The slides do not say how the test labels were made. Polygon spaces are sensitive to camera angle, shadow and light, and the setup suits a prototype rather than a large lot with many cameras. The slides list pixel-wise masks and edge inference as next steps.',
-      th: 'ทดสอบที่ลานจอดกลางแจ้งหนึ่งแห่ง ถ่ายจากมุมสูง สไลด์ไม่ได้ระบุว่าสร้างป้ายกำกับสำหรับทดสอบอย่างไร ช่องแบบ polygon ไวต่อมุมกล้อง เงา และแสง และระบบนี้เหมาะกับต้นแบบ ไม่ใช่ลานจอดใหญ่ที่มีกล้องจำนวนมาก สไลด์ระบุ pixel-wise mask และ edge inference เป็นขั้นต่อไป',
-    },
-    tools: ['YOLO', 'OpenCV', 'PyTorch', 'FastAPI', 'Streamlit'],
-    link: { href: 'https://github.com/Up2mEz/ComVision', label: { en: 'Code on GitHub', th: 'โค้ดบน GitHub' } },
-  },
-  {
-    slug: 'edge-ai-vehicles',
-    visible: true,
-    evidence: 'E007',
-    title: 'Edge-AI Vehicle Detection',
-    year: '2026',
-    icon: 'chip',
-    kind: { en: 'Hackathon, computer vision', th: 'แฮกกาธอน computer vision' },
-    role: {
-      en: 'Shrank a vehicle detector to run in real time on a Jetson Nano. 3rd place at the Super AI SS6 edge-AI hackathon.',
-      th: 'ย่อ detector รถยนต์ให้ทำงานแบบ real time บน Jetson Nano ได้อันดับ 3 ในแฮกกาธอน edge-AI ของ Super AI SS6',
-    },
-    context: {
-      en: 'Detect and classify vehicles for intelligent transport on an NVIDIA Jetson Nano, where memory and compute are tight.',
-      th: 'ตรวจจับและจำแนกรถยนต์สำหรับระบบขนส่งอัจฉริยะบน NVIDIA Jetson Nano ที่หน่วยความจำและกำลังประมวลผลจำกัด',
-    },
-    metric: { kind: 'text', text: '3rd place' },
-    metricLabel: { en: 'Edge-AI for Intelligent Transport Systems Hackathon, 2026', th: 'Edge-AI for Intelligent Transport Systems Hackathon ปี 2026' },
-    diagram: 'distill',
-    mine: [
-      { en: 'Optimized lightweight models (YOLO26n, MobileNet-v3-small) for real-time detection on the Jetson Nano.', th: 'ปรับโมเดลขนาดเล็ก (YOLO26n, MobileNet-v3-small) ให้ตรวจจับแบบ real time บน Jetson Nano' },
-      { en: 'Tried ConvNeXt image embeddings for vehicle classification and retrieval.', th: 'ทดลอง ConvNeXt image embeddings สำหรับจำแนกและค้นหารถยนต์' },
-      { en: 'Applied knowledge distillation from YOLO26x to YOLO26n.', th: 'ทำ knowledge distillation จาก YOLO26x ไปยัง YOLO26n' },
-    ],
-    team: [],
-    decisions: [
-      {
-        title: { en: 'Teach a small model with a large one', th: 'ให้โมเดลใหญ่สอนโมเดลเล็ก' },
-        body: {
-          en: 'The small YOLO26n learns from the larger YOLO26x’s outputs, which aims to raise its accuracy without slowing inference.',
-          th: 'YOLO26n ที่เล็กเรียนจากผลลัพธ์ของ YOLO26x ที่ใหญ่กว่า เพื่อเพิ่มความแม่นยำโดยไม่ทำให้ inference ช้าลง',
-        },
-      },
-    ],
-    result: {
-      en: 'The project placed 3rd at the hackathon.',
-      th: 'โปรเจกต์ได้อันดับ 3 ในแฮกกาธอน',
-    },
-    limits: {
-      en: 'There is no public repository for this project yet, and I have not published accuracy or latency numbers, so none appear here.',
-      th: 'โปรเจกต์นี้ยังไม่มี repository สาธารณะ และผมยังไม่ได้เผยแพร่ตัวเลข accuracy หรือ latency จึงไม่แสดงตัวเลขใด',
-    },
-    tools: ['YOLO', 'PyTorch', 'MobileNet', 'ConvNeXt', 'NVIDIA Jetson Nano'],
   },
   {
     slug: 'kaggle-tabular',
