@@ -6,9 +6,19 @@ export type Metric =
   | { kind: 'text'; text: string };
 
 export type DiagramId = 'retrieval' | 'lending' | 'tokens' | 'parking' | 'distill' | 'validation';
-export type ProjectIcon = 'search' | 'store' | 'gauge' | 'car' | 'chip' | 'chart';
+export type ProjectIcon = 'search' | 'store' | 'gauge' | 'car' | 'chip' | 'chart' | 'waves';
 
-export type ProjectImage = { src: string; width: number; height: number; alt: L; caption: L };
+export type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: L;
+  caption: L;
+  /** Also shown on the project card. One landscape image or two portrait ones. A path uses that crop on the card. */
+  cover?: boolean | string;
+  /** Share of the row in the case-study gallery. Full width when unset. */
+  span?: 'half' | 'third';
+};
 
 export type Decision = { title: L; body: L };
 
@@ -26,7 +36,7 @@ export type Project = {
   context: L;
   metric: Metric;
   metricLabel: L;
-  diagram: DiagramId;
+  diagram?: DiagramId;
   mine: L[];
   team: L[];
   decisions: Decision[];
@@ -35,7 +45,7 @@ export type Project = {
   limits: L;
   /** Names must match lib/tools.ts to get a logo; others render as text. */
   tools: string[];
-  /** Real screenshots from the project. Shown on the case-study page only. */
+  /** Real screenshots from the project. They lead the case-study page. */
   images?: ProjectImage[];
   link?: { href: string; label: L };
   privateNote?: L;

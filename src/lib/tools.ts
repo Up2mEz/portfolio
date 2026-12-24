@@ -1,6 +1,6 @@
 import {
   siCplusplus, siFastapi, siFlutter, siGit, siJupyter, siLanggraph, siOpencv, siPython,
-  siPytorch, siScikitlearn, siSpacy, siStreamlit, siTensorflow, siVllm,
+  siPytorch, siReact, siScikitlearn, siSpacy, siStreamlit, siTensorflow, siTypescript, siVllm,
 } from 'simple-icons';
 
 export type Tool = { name: string; icon?: { path: string; hex: string } };
@@ -20,6 +20,8 @@ const registry: Tool[] = [
   logo('FastAPI', siFastapi),
   logo('Streamlit', siStreamlit),
   logo('Flutter', siFlutter),
+  logo('React', siReact),
+  logo('TypeScript', siTypescript),
   logo('Git', siGit),
   logo('Jupyter', siJupyter),
 ];
